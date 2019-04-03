@@ -7,16 +7,16 @@ W14|Merge bp reads|FLASH|~120sec for one million 100-bp long reads|-|-
 W14|Error correction| Corrector_HA (SOAPdenovo)|-|-|-
 W14|Removal of duplicate reads|FastUniq|-|-|-
 W15|Genome Assembly|SOAPdenovo|1.5h|2|-
-W15|Fill Gaps|GapCloser (SOAPdenovo)|
+W15|Fill Gaps|GapCloser (SOAPdenovo)|-|-|-
 W15|Estimate heterozygosity|Burrows-Wheeler Aligner and SAMtools|-|-|-
 W15|Assembly evaluation|MUMerplot|< 5min|1|-
 W15|Assembly evaluation|BCFtools|~1h|1|-
 W16|Transcriptome assembly|Trinity|1.5h|2|-
 W17|Annotation|Maker2|1st round:3.5h, following rounds:30-60min|4|-
 W18|Alignment|BLAST|-|-|-
-W18|Clear up intron/exon boundaries| Exonerate|-|-|-
+W18|Mapping (GWS)|BWA|1.5h|2|-
+W18|Mapping (ChIP-seq)|BWA|~2 min|2|-
 W18|Mapping|TopHat|5-30min|2|-
 W18|Read count|HTSeq|< 5min|1|-
 W19|Tests for differential expression|DESeq2 (R)|-|-|-
 W19|Clustering for similarly expressed genes|hclust (r)|-|-|-
-
