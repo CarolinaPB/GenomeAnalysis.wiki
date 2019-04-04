@@ -2,7 +2,10 @@ Week|Step|Software|Run time|N cores|Status
 ----|----|-------|----|----|-----
 W14|Poject planning|-|-|-|In progress
 W14|Trimming DNA|Trimmomatic|1-10min/ file|2|Provided
-W14|Trimming RNA|Trimmomatic|-|-|Provided
+W14|Trimming RNA|Trimmomatic|1-10min|2|Provided
+W14|Trimming RNA|Trimmomatic|1-10min|2|Complete
+W14|Quality control DNA|FastQC|1-10min|-|Complete
+W14|Quality control RNA|FastQC|1-10min|-|Complete
 W14|Merge bp reads|FLASH|~120sec for one million 100-bp long reads|-|-
 W14|Error correction| Corrector_HA (SOAPdenovo)|-|-|-
 W14|Removal of duplicate reads|FastUniq|-|-|-
