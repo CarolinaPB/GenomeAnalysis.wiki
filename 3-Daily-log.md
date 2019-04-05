@@ -6,3 +6,4 @@ File organization.
 Genome Assembly.
 Problems with running GapCloser.
 File organization.
+Got results from GapCloser.
