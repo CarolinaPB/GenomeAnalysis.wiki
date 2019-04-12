@@ -10,3 +10,6 @@ Got results from GapCloser.
 ### 11/04/2019
 Running genome assembly with SOAPdenovo and Spades.
 There were problems with the SOAPdenovo config file so running again.
+### 12/04/2019
+Running genome assembly with SOAPdenovo and Spades.
+Changed soapdenovo config file and the spades bash file
