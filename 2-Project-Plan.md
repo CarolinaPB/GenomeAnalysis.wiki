@@ -9,8 +9,9 @@ W14|W14|Quality control RNA|FastQC|1-10min|-|Complete
 W14|-|Merge bp reads|FLASH|~120sec for one million 100-bp long reads|-|-
 W14|-|Error correction| Corrector_HA (SOAPdenovo)|-|-|-
 W14|-|Removal of duplicate reads|FastUniq|-|-|-
-W15|W14|Genome Assembly|SOAPdenovo|1.5h|2|Complete
-W15|W14|Fill Gaps|GapCloser (SOAPdenovo)|-|-|Complete
+W15|W15|Genome Assembly|SOAPdenovo|1.5h|2|Complete
+W15|W15|Genome Assembly|Spades|3h|6|Complete
+W15|-|Fill Gaps|GapCloser (SOAPdenovo)|-|-|-
 W15|-|Estimate heterozygosity|Burrows-Wheeler Aligner and SAMtools|-|-|-
 W15|-|Assembly evaluation|MUMerplot|< 5min|1|-
 W15|-|Assembly evaluation|BCFtools|~1h|1|-
