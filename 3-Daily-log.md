@@ -16,4 +16,5 @@ Changed soapdenovo config file and the spades bash file.
 Got Spades result
 ### 24/04/2019
 Running GapCloser.
-Trying to run Trinity (two different scripts - one for paired end and one for single end reads)
+Trying to run Trinity (two different scripts - one for paired end and one for single end reads).
+Trinity finished for paired end and single end reads.
