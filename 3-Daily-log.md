@@ -14,3 +14,6 @@ There were problems with the SOAPdenovo config file so running again.
 Running genome assembly with SOAPdenovo and Spades.
 Changed soapdenovo config file and the spades bash file.
 Got Spades result
+### 24/04/2019
+Running GapCloser.
+Trying to run Trinity (two different scripts - one for paired end and one for single end reads)
