@@ -18,3 +18,8 @@ Got Spades result
 Running GapCloser.
 Trying to run Trinity (two different scripts - one for paired end and one for single end reads).
 Trinity finished for paired end and single end reads.
+### 25/04/2019
+Trying to run mummer
+### 02/05/2019
+Used QUAST to compare the result from soapdenovo with the result from spades.
+Ran mummer and mummer plot on the result soapdenovo
