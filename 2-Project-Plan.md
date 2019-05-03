@@ -15,7 +15,7 @@ W15|W17|Fill Gaps|GapCloser (SOAPdenovo)|-|-|Complete
 W15|-|Estimate heterozygosity|Burrows-Wheeler Aligner and SAMtools|-|-|-
 W15|W18|Assembly evaluation|nucmer + MUMerplot|< 5min|1|Complete
 W15|-|Assembly evaluation|BCFtools|~1h|1|-
-W16|W17|Transcriptome assembly|Trinity|1.5h|2|-
+W16|W17|Transcriptome assembly|Trinity|1.5h|2|Complete
 W17|-|Annotation|Maker2|1st round:3.5h, following rounds:30-60min|4|-
 W18|-|Alignment|BLAST|-|-|-
 W18|-|Mapping (GWS)|BWA|1.5h|2|-
