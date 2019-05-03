@@ -22,4 +22,6 @@ Trinity finished for paired end and single end reads.
 Trying to run mummer
 ### 02/05/2019
 Used QUAST to compare the result from soapdenovo with the result from spades.
-Ran mummer and mummer plot on the result soapdenovo
+Ran mummer and mummerplot on the result soapdenovo
+### 03/05/2019
+Ran Nucmer and mummerplot on the result from gapcloser (from SOAPdenovo) and spades 
