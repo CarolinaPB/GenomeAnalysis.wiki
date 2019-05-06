@@ -57,3 +57,9 @@ No significant adapter content found, as expected from Illumina reads.
 > The plot shows the top most biased kmers
 
 Most reads showed some degree of overrepresented kmers.
+
+
+
+Adapted from:
+* [FastQC tutorial and FAQ](https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/)
+* [FastQC analysis modules help ](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/)
