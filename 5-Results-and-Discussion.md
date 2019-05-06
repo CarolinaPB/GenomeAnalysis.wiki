@@ -50,4 +50,10 @@ No significant adapter content found, as expected from Illumina reads.
 
 ### Kmer content
 
+> Measures the count of each short nucleotide of length k (7 by default) starting at each position along the read. Kmers should be evenly represented across the length of the read.
+
+> Shows a list of kmers that appear at a specific position more than what would be expected
+
+> The plot shows the top most biased kmers
+
 Most reads showed some degree of overrepresented kmers.
