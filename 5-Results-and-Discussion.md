@@ -10,4 +10,18 @@ It generates a report that contains the results for several analysis.
 
 > The red line within each yellow box represents the median quality score at that position/window
 
-The per base quality graph for each sequence looks to be within what would be expected. The median quality score starts lower, rises and then drops over the length of the read.
+The per base quality graph for each sequence looks to be within what would be expected. The median quality score starts lower, rises and then drops over the length of the read. The distribution of the read quality mostly stays in the green area of the graph.
+
+### Per base sequence content
+> Shows the percent of bases called for each of the four nucleotides at each position across all the reads in the file.
+
+> The proportion of the four bases should stay constant along the length of the read with each base ~25% or at least %A = %T and %C = %G
+
+> Warning - if the difference between A and T or C and G is greater than 10% at any position
+
+> Failure - if the difference between A and T or C and G is greater than 20% at any position
+
+Most of the reads show a good per base sequence content. Some show a “Failure” or “Warning” 
+
+### Per sequence GC content
+Most of the sequences raised a warning or a failure.
