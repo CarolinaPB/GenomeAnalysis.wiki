@@ -25,3 +25,14 @@ Most of the reads show a good per base sequence content. Some show a â€œFailureâ
 
 ### Per sequence GC content
 Most of the sequences raised a warning or a failure.
+
+### Per base N content
+> Shows the percentage of bases at each position/window with no call
+
+In all reads all bases were called.
+
+### Sequence duplication levels
+
+> Shows the degree of duplication for every sequence
+
+Most sequences show some level of duplication.
