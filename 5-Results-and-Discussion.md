@@ -36,3 +36,11 @@ In all reads all bases were called.
 > Shows the degree of duplication for every sequence
 
 Most sequences show some level of duplication.
+
+### Overrepresented sequences
+
+> List of sequences that appear more than expected in the file
+
+Only sel2_SRR5819796.trim_1U.fastq.gz showed one overrepresented sequence: 
+“TATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTA“
+ This could represent a repetitive region
