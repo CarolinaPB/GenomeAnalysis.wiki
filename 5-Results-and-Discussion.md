@@ -42,5 +42,12 @@ Most sequences show some level of duplication.
 > List of sequences that appear more than expected in the file
 
 Only sel2_SRR5819796.trim_1U.fastq.gz showed one overrepresented sequence: 
-“TATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTA“
- This could represent a repetitive region
+“TATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTATCTA“.
+ This could represent a repetitive region.
+
+### Adapter content
+No significant adapter content found, as expected from Illumina reads.
+
+### Kmer content
+
+Most reads showed some degree of overrepresented kmers.
