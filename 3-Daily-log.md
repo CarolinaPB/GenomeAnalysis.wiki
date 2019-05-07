@@ -28,4 +28,4 @@ Ran Nucmer and mummerplot on the result from gapcloser (from SOAPdenovo) and spa
 ### 06/05/2019
 Starting results/discussion
 ### 07/05/2019
-Running Maker2 on spades results
+Running Maker2 on spades and soadenovo results and with the subsetted data from the paper
