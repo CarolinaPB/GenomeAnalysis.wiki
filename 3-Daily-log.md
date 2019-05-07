@@ -25,3 +25,5 @@ Used QUAST to compare the result from soapdenovo with the result from spades.
 Ran mummer and mummerplot on the result soapdenovo
 ### 03/05/2019
 Ran Nucmer and mummerplot on the result from gapcloser (from SOAPdenovo) and spades 
+### 07/05/2019
+Starting results/discussion
