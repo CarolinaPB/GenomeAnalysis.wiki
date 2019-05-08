@@ -3,7 +3,7 @@ Trimmed RNA-seq files.
 Quality control DNA and RNA.
 File organization.
 ### 05/04/2019
-Genome Assembly.
+Genome Assembly with SOAPdenovo.
 Problems with running GapCloser.
 File organization.
 Got results from GapCloser.
