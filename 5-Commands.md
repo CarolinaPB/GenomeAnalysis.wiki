@@ -1,0 +1,6 @@
+Tool|
+--|
+[FastQC dna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc.sh)
+[FastQC rna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc_rna.sh)
+[SOAPdenovo](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_bash.sh)
+[SOAPdenovo config](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_config.txt)
