@@ -95,3 +95,8 @@ Contigs| 118342 | 24658637| 24658637 | 208| NA
 *to be added*
 
 [GapCloser manual](https://vcru.wisc.edu/simonlab/bioinformatics/programs/soap/GapCloser_Manual.pdf)
+
+## SPAdes
+### Most relevant output files
+* .scaffolds.fasta - contains resulting scaffolds
+* .contigs.fasta - contains resulting contigs
