@@ -11,4 +11,4 @@ DNA Assembly (closing gaps)|[GapCloser](https://github.com/CarolinaPB/GenomeAnal
 DNA Assembly|[SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/spades_assembly.sh)
 RNA Assembly (paired end)|[Trinity](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/trinity_sbatch.sh)
 RNA Assembly (unpaired end)|[Trinity](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/trinity_sbatch_single.sh)
-Assembly evaluation | [MUMmer](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/mummer.sh)
+Assembly evaluation | [MUMmer (Nucmer)](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/mummer.sh)
