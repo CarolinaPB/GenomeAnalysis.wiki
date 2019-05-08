@@ -93,4 +93,5 @@ Contigs| 118342 | 24658637| 24658637 | 208| NA
 [Full statistics](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/3_Assembly_soapdenovo_dna/output49.scafStatistics)
 ## Refine SOAPdenovo Assembly with GapCloser
 *to be added*
+
 [GapCloser manual](https://vcru.wisc.edu/simonlab/bioinformatics/programs/soap/GapCloser_Manual.pdf)
