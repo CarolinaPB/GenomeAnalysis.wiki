@@ -1,4 +1,6 @@
-For this project I will be using a subset of the data that has been provided by the course organisers. All the data has been trimmed beforehand.
+The students of the Genome Analysis course were provided with four subsets of the original data: sel1, sel2, sel3 and sel4 (which include WGS, ChIP-seq and RNA-seq) as well as the corresponding subset of the assembled genome.
+
+For this project I will be using sel2. All the data has been trimmed beforehand.
 
 It consists of:
 * WGS data
