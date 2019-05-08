@@ -76,6 +76,8 @@ Adapted from:
 * .contig - contig sequences without using mate pair information
 * .scafSeq - scaffold sequences (the final contig sequences can be extracted by breaking down scaffold sequences at gap regions)
 * .scafStatistics - statistics information of final scaffold and contig
+
+Adapted from [SOAPdenovo manual on Github](https://github.com/aquaskyline/SOAPdenovo2)
 ### Statistics summary:
 -| Num |Size w/ gaps| Size w/o gaps | Mean size | Avg length of gap | 
 --|--|--|--|--|--|
