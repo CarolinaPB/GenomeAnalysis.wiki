@@ -13,3 +13,7 @@ RNA Assembly (paired end)|[Trinity](https://github.com/CarolinaPB/GenomeAnalysis
 RNA Assembly (unpaired end)|[Trinity](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/trinity_sbatch_single.sh)
 Assembly evaluation | [MUMmer (Nucmer)](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/mummer.sh)
 Assembly evaluation | [Quast](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/quast.txt)
+Annotation | [Maker2](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/6_Maker2_paper/run_1/run_maker.sh)
+Annotation | [Maker2 options - paper](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/6_Maker2_paper/run_1/maker_opts.ctl)
+Annotation | [Maker2 options - SOAPdenovo](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/6_Maker2_soapdenovo/maker_opts.ctl)
+Annotation | [Maker2 options - SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/6_Maker2_spades/maker_opts.ctl)
