@@ -1,0 +1,11 @@
+Software|Link
+--|--
+FastQC|
+Trimmomatic|
+SOAPdenovo|
+SPAdes|
+Quast|
+MUMmer|
+Maker2|
+Trinity|
+Bandage|
