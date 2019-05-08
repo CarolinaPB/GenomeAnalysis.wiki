@@ -42,3 +42,6 @@ To do:
      - [ ] with the result from the first run of SOAPdenovo - [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/gapcloser.sh)
      - [ ] with the result of the new SOAPdenovo run
 - [ ] Re-run SPAdes
+- [ ] Compare SOAPdenovo results before and after GapCloser
+- [ ] Compare reference - SPAdes - SOAPdenovo with Quast
+- [ ] Run Maker2 for SPAdes and SOAPdenovo (after GapCloser?)
