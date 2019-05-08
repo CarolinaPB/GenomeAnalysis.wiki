@@ -31,7 +31,7 @@ Starting results/discussion
 Running Maker2 on spades and soadenovo results and with the subsetted data from the paper
 First run with the paper data finished.
 ### 08/05/2019
-Working on the wiki. Fixing issues with git. Having problems with disk quota exceeded. Accidentally removed directory with output from GapCloser.
+Working on the wiki. Fixing issues with git. Having problems with disk quota exceeded. Accidentally removed directory with output from GapCloser and scaffolds.fasta file from SPAdes results.
 
 To do:
 
@@ -41,3 +41,4 @@ To do:
 
      - [ ] with the result from the first run of SOAPdenovo - [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/gapcloser.sh)
      - [ ] with the result of the new SOAPdenovo run
+- [ ] Re-run SPAdes
