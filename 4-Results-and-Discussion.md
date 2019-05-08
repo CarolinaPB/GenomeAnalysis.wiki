@@ -72,6 +72,7 @@ Adapted from:
 
 # DNA Assembly
 ## SOAPdenovo
+SOAPdenovo is a novel short-read assembly method that can build a de novo draft assembly for the human-sized genomes. The program is specially designed to assemble Illumina GA short reads. It creates new opportunities for building reference sequences and carrying out accurate analyses of unexplored genomes in a cost effective way.
 ### Most relevant output files:
 * .contig - contig sequences without using mate pair information
 * .scafSeq - scaffold sequences (the final contig sequences can be extracted by breaking down scaffold sequences at gap regions)
