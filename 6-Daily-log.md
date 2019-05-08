@@ -31,7 +31,7 @@ Starting results/discussion
 Running Maker2 on spades and soadenovo results and with the subsetted data from the paper
 First run with the paper data finished.
 ### 08/05/2019
-Working on the wiki. Fixing issues with git. Having problems with disk quota exceeded. Accidentally removed directory with output from GapCloser and scaffolds.fasta file from SPAdes results. Trying Bandage ("Bandage is a program for visualising de novo assembly graphs."
+Working on the wiki. Fixing issues with git. Having problems with disk quota exceeded. Accidentally removed directory with output from GapCloser and scaffolds.fasta file from SPAdes results. Trying Bandage ("Bandage is a program for visualising de novo assembly graphs.)"
 
 To do:
 
