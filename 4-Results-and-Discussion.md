@@ -1,4 +1,4 @@
-# Initial quality assessment
+# 1 Initial quality assessment
 ## Looking at the results from FastQC (DNA)
 FastQC gives us a quick and simple way to check the quality of our reads.
 
