@@ -12,7 +12,7 @@ It generates a report that contains the results for several analysis.
 
 | ![Per base quality of sel2_SRR5819795.trim_2P](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/1_QC_dna/fastqc_results/sel2_SRR5819795.trim_2P_per_base_quality.png) | 
 |:--:| 
-| Figure 1. *Example of a per base quality graph for the DNA data (sel2_SRR5819795.trim_2P)* |
+| Figure 1. *Example of a per base quality graph for the trimmed DNA data (sel2_SRR5819795.trim_2P)* |
 
 
 
