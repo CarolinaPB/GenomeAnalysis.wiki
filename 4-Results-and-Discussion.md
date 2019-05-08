@@ -1,4 +1,4 @@
-# 1 Initial quality assessment
+# Initial quality assessment
 ## Looking at the results from FastQC (DNA)
 FastQC gives us a quick and simple way to check the quality of our reads.
 
@@ -69,3 +69,20 @@ Most reads showed some degree of overrepresented kmers.
 Adapted from:
 * [FastQC tutorial and FAQ](https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/)
 * [FastQC analysis modules help ](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/)
+
+# DNA Assembly
+## SOAPdenovo
+### Most relevant output files:
+* .contig - contig sequences without using mate pair information
+* .scafSeq - scaffold sequences (the final contig sequences can be extracted by breaking down scaffold sequences at gap regions)
+* .scafStatistics - statistics information of final scaffold and contig
+### Statistics summary:
+-| Num |Size w/ gaps| Size w/o gaps | Mean size | Avg length of gap | 
+--|--|--|--|--|--|
+Scaffolds| 104456 | 28345253| 23980503| 271| 41
+Contigs| 118342 | 24658637| 24658637 | 208| NA
+
+* Number of contigs in scaffolds: 25477
+* Number of contigs not in scaffolds(Singleton): 92865
+
+* Average number of contigs per scaffold: 2.2
