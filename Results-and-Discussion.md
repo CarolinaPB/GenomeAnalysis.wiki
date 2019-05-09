@@ -108,11 +108,11 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 
 | ![Quast comparison](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/Quast_reference_spades_soapdenovo.png) | 
 |:--:| 
-| Figure 2. *Comparison statistics between the reference assembly and the assembly done with SOAPdenovo and with SPAdes. SOAPdenovo_broken and SPAdes_broken are split versions of assemblies added by Quast (split by continuous fragments of N's of length ≥ 10).* |
+| Figure B. *Comparison statistics between the reference assembly and the assembly done with SOAPdenovo and with SPAdes. SOAPdenovo_broken and SPAdes_broken are split versions of assemblies added by Quast (split by continuous fragments of N's of length ≥ 10).* |
 
 QUAST is a tool that evaluates genome assemblies by computing several metrics.  
-As can be seen in Figure 2, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo (2706 contigs vs 9754 in SOAPdenovo and total length 91776 vs 16922).  
-SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure X). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly.
+As can be seen in Figure B, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo (2706 contigs vs 9754 in SOAPdenovo and total length 91776 vs 16922).  
+SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure A). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly.
 
 | ![Nx graph](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/full_output/basic_stats/Nx_plot.png) | 
 |:--:| 
@@ -122,15 +122,15 @@ SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure X
 ## MUMmer
 NUCmer is used for the alignment of multiple closely related nucleotide sequences.
 
-The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure 3 and Figure 4, respectively).  
+The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure C and Figure D, respectively).  
 When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. 
 
 | *add plot once it's ready* | 
 |:--:| 
-| Figure 3. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
+| Figure C. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
 
 | ![nucmer from SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/spades_mummer.png) | 
 |:--:| 
-| Figure 4. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
+| Figure D. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
 
-According to the plot shown in Figure 4, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
+According to the plot shown in Figure D, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
