@@ -110,3 +110,9 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 
 *results to be added*
 ## MUMmer
+NUCmer is used for the alignment of multiple closely related nucleotide sequences.
+
+| ![nucmer from SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/spades_mummer.png) | 
+|:--:| 
+| Figure 2. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
+
