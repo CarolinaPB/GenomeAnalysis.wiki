@@ -112,11 +112,12 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 
 QUAST is a tool that evaluates genome assemblies by computing several metrics.  
 As can be seen in Figure B, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo (2706 contigs vs 9754 in SOAPdenovo and total length 91776 vs 16922).  
-SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure A). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly.
+SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure A). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly. Figure A and Figure B also show that SPAdes has the largest contig with 91776bp.
+According to Figure B, the assembly done using SOAPdenovo resulted in a very high number of uncalled bases (N's) - 3871222 vs 7963 in SPAdes.
 
 | ![Nx graph](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/full_output/basic_stats/Nx_plot.png) | 
 |:--:| 
-| Figure A. *Nx graph for SOAPdenovo and SPAdes. SPAdes has a much higher N50 than SOAPdenovo* |
+| Figure A. *Nx graph for SOAPdenovo and SPAdes. SPAdes has a much higher N50 than SOAPdenovo.* |
 
 *results to be added*
 ## MUMmer
