@@ -13,5 +13,5 @@
      * [MUMmer](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#mummer)
 * [[Scripts]]
 * [[Daily log]]
-* [[Software list]]
+* [[Software list / References]]
 * [[Necessary steps]]
