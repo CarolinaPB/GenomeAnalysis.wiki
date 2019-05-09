@@ -4,11 +4,9 @@ FastQC gives us a quick and simple way to check the quality of our reads.
 
 It generates a report that contains the results for several analysis.
 ### Per base sequence quality 
-> Shows the aggregated quality score statistics at each position along all reads in the file
-
-> The blue line is the median quality score at that position/window
-
-> The red line within each yellow box represents the median quality score at that position/window
+> Shows the aggregated quality score statistics at each position along all reads in the file   
+The blue line is the median quality score at that position/window   
+The red line within each yellow box represents the median quality score at that position/window
 
 | ![Per base quality of sel2_SRR5819795.trim_2P](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/1_QC_dna/fastqc_results/sel2_SRR5819795.trim_2P_per_base_quality.png) | 
 |:--:| 
@@ -19,13 +17,10 @@ It generates a report that contains the results for several analysis.
 The per base quality graph for each sequence looks to be within what would be expected. The median quality score starts lower, rises and then drops over the length of the read. The distribution of the read quality mostly stays in the green area of the graph.
 
 ### Per base sequence content
-> Shows the percent of bases called for each of the four nucleotides at each position across all the reads in the file.
-
-> The proportion of the four bases should stay constant along the length of the read with each base ~25% or at least %A = %T and %C = %G
-
-> Warning - if the difference between A and T or C and G is greater than 10% at any position
-
-> Failure - if the difference between A and T or C and G is greater than 20% at any position
+> Shows the percent of bases called for each of the four nucleotides at each position across all the reads in the file.  
+The proportion of the four bases should stay constant along the length of the read with each base ~25% or at least %A = %T and %C = %G.    
+Warning - if the difference between A and T or C and G is greater than 10% at any position.   
+Failure - if the difference between A and T or C and G is greater than 20% at any position. 
 
 Most of the reads show a good per base sequence content. Some show a “Failure” or “Warning” 
 
@@ -56,11 +51,9 @@ No significant adapter content found, as expected from Illumina reads.
 
 ### Kmer content
 
-> Measures the count of each short nucleotide of length k (7 by default) starting at each position along the read. Kmers should be evenly represented across the length of the read.
-
-> Shows a list of kmers that appear at a specific position more than what would be expected
-
-> The plot shows the top most biased kmers
+> Measures the count of each short nucleotide of length k (7 by default) starting at each position along the read. Kmers should be evenly represented across the length of the read.   
+Shows a list of kmers that appear at a specific position more than what would be expected   
+The plot shows the top most biased kmers
 
 Most reads showed some degree of overrepresented kmers.
 
@@ -100,3 +93,13 @@ Contigs| 118342 | 24658637| 24658637 | 208| NA
 ### Most relevant output files
 * .scaffolds.fasta - contains resulting scaffolds
 * .contigs.fasta - contains resulting contigs
+
+Contigs/scaffolds names in SPAdes output FASTA files have the following format:   
+
+\>NODE_1_length_91776_cov_60.256713  
+
+Where:
+* 1 is the number of the contig/scaffold
+* 91776 is the sequence length in nucleotides
+* 60.256713 is the k-mer coverage for the last (largest) k value used.   
+The k-mer coverage is always lower than the read (per-base) coverage.
