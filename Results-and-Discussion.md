@@ -106,20 +106,24 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 ## Quast
 [Quast](http://quast.bioinf.spbau.ru) was used to evaluate and compare the assemblies ran with SOAPdenovo and SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in *Transcriptomic and epigenomic characterization of the developing bat wing*)
 
+| ![Quast comparison](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/Quast_reference_spades_soapdenovo.png) | 
+|:--:| 
+| Figure 2. *Comparison statistics between the reference assembly and the assembly done with SOAPdenovo and with SPAdes. SOAPdenovo_broken and SPAdes_broken are split versions of assemblies added by Quast (split by continuous fragments of N's of length ≥ 10).* |
+
+
 *results to be added*
 ## MUMmer
 NUCmer is used for the alignment of multiple closely related nucleotide sequences.
 
-The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure 2 and Figure 3, respectively).  
+The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure 3 and Figure 4, respectively).  
 When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. 
 
 | *add plot once it's ready* | 
 |:--:| 
-| Figure 2. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
+| Figure 3. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
 
 | ![nucmer from SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/spades_mummer.png) | 
 |:--:| 
-| Figure 3. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
+| Figure 4. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
 
-According to the plot shown in Figure 3, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
-
+According to the plot shown in Figure 4, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
