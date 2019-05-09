@@ -116,3 +116,8 @@ NUCmer is used for the alignment of multiple closely related nucleotide sequence
 |:--:| 
 | Figure 2. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
 
+Figure 2 shows the plot comparing the SPAdes assembly with the reference. When the two agree, a line or dot is plotted.
+The forward matches are displayed in red, while the reverse matches are displayed in blue. 
+According to the plot, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
+
+
