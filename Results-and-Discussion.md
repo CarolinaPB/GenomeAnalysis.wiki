@@ -115,7 +115,7 @@ When compared assemblies agree, a line or dot is plotted. The forward matches ar
 
 | *add plot once it's ready* | 
 |:--:| 
-| Figure 3. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
+| Figure 2. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
 
 | ![nucmer from SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/spades_mummer.png) | 
 |:--:| 
