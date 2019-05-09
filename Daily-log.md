@@ -37,8 +37,7 @@ To do:
 
 - [ ] Re-run SOAPdenovo with the command line option -F (to fill gaps) - [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_gaps)
 
-- [ ] Run GapCloser 
-
+- [ ] Run GapCloser   
      - [ ] with the result from the first run of SOAPdenovo - [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/gapcloser.sh)
      - [ ] with the result of the new SOAPdenovo run
 - [ ] Re-run SPAdes
