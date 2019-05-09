@@ -3,6 +3,11 @@
 * [[Project plan]]
 * [[Data]]
 * [[Results and Discussion]]
+  * [Initial quality assessment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#initial-quality-assessment)
+  * [DNA Assembly](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#dna-assembly)  
+     *  [SOAPdenovo](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#soapdenovo)  
+     * [Refine SOAPdenovo Assembly with GapCloser](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#refine-soapdenovo-assembly-with-gapcloser)
+     * [SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#spades)
 * [[Scripts]]
 * [[Daily log]]
 * [[Software list]]
