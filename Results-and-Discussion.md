@@ -103,13 +103,20 @@ Where:
 The k-mer coverage is always lower than the read (per-base) coverage.
 
 # Assembly Evaluation
-## Quast
-[Quast](http://quast.bioinf.spbau.ru) was used to evaluate and compare the assemblies ran with SOAPdenovo and SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in *Transcriptomic and epigenomic characterization of the developing bat wing*)
+## QUAST
+[QUAST](http://quast.bioinf.spbau.ru) was used to evaluate and compare the assemblies ran with SOAPdenovo and SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in *Transcriptomic and epigenomic characterization of the developing bat wing*)
 
 | ![Quast comparison](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/Quast_reference_spades_soapdenovo.png) | 
 |:--:| 
 | Figure 2. *Comparison statistics between the reference assembly and the assembly done with SOAPdenovo and with SPAdes. SOAPdenovo_broken and SPAdes_broken are split versions of assemblies added by Quast (split by continuous fragments of N's of length ≥ 10).* |
 
+QUAST is a tool that evaluates genome assemblies by computing several metrics.  
+As can be seen in Figure 2, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo (2706 contigs vs 9754 in SOAPdenovo and total length 91776 vs 16922).  
+SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure X). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly.
+
+| ![Nx graph](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/full_output/basic_stats/Nx_plot.png) | 
+|:--:| 
+| Figure A. *Nx graph for SOAPdenovo and SPAdes. SPAdes has a much higher N50 than SOAPdenovo* |
 
 *results to be added*
 ## MUMmer
