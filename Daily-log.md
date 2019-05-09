@@ -44,3 +44,7 @@ To do:
 - [ ] Compare SOAPdenovo results before and after GapCloser
 - [ ] Compare reference - SPAdes - SOAPdenovo with Quast
 - [ ] Run Maker2 for SPAdes and SOAPdenovo (after GapCloser?)
+
+### 09/05/2019
+Working on the wiki.
+Still having "disk quota exceeded"
