@@ -103,3 +103,10 @@ Where:
 * 91776 is the sequence length in nucleotides
 * 60.256713 is the k-mer coverage for the last (largest) k value used.   
 The k-mer coverage is always lower than the read (per-base) coverage.
+
+# Assembly Evaluation
+## Quast
+[Quast](http://quast.bioinf.spbau.ru) was used to evaluate and compare the assemblies ran with SOAPdenovo and SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in *Transcriptomic and epigenomic characterization of the developing bat wing*)
+
+*results to be added*
+## MUMmer
