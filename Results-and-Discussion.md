@@ -112,12 +112,16 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 ## MUMmer
 NUCmer is used for the alignment of multiple closely related nucleotide sequences.
 
+The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure 2 and Figure 3, respectively).  
+When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. 
+
+| *add plot once it's ready* | 
+|:--:| 
+| Figure 3. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
+
 | ![nucmer from SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/spades_mummer.png) | 
 |:--:| 
-| Figure 2. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
+| Figure 3. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
 
-Figure 2 shows the plot comparing the SPAdes assembly with the reference. When the two agree, a line or dot is plotted.
-The forward matches are displayed in red, while the reverse matches are displayed in blue. 
-According to the plot, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
-
+According to the plot shown in Figure 3, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
 
