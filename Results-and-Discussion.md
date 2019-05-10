@@ -121,7 +121,7 @@ According to Figure B, the assembly done using SOAPdenovo resulted in a very hig
 
 *results to be added*
 ## MUMmer
-NUCmer is used for the alignment of multiple closely related nucleotide sequences.
+NUCmer is used for the alignment of multiple closely related nucleotide sequences. In this project I used MUMmer to compare the genome I assembled with SOAPdenovo and SPAdes with the reference genome.
 
 The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure C and Figure D, respectively).  
 When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. 
