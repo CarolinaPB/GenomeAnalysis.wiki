@@ -142,5 +142,12 @@ According to the plot shown in Figure D, the two sequences seem fairly identical
 -> SPAdes giving better results than SOAPdenovo is supported by Gurevich et al (2013).
 
 ----
+
+# Transcriptome Assembly
+## Trinity
+
+
+
+
 # References
 Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. 2013, "QUAST: Quality assessment tool for genome assemblies", Bioinformatics, vol. 29, no. 8, pp. 1072-1075.
