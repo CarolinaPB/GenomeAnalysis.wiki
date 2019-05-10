@@ -48,3 +48,8 @@ To do:
 ### 09/05/2019
 Working on the wiki.
 Still having "disk quota exceeded"
+
+### 10/05/2019
+Working on the wiki.  
+Still having some problems with "disk quota exceeded".  
+Running soapdenovo with the filling gaps option.
