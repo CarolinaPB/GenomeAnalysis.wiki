@@ -60,3 +60,4 @@ Working on wiki.
 - [ ] Compare assemblies with QUAST (soapdenovo, soapdenovo-gapcloser, spades, paper)
 - [ ] run maker SPADES (1st round)
 - [ ] run maker GapCloser (1st round)
+- [ ] run Nucmer and mummerplot on the SOAPdenovo-GapCloser
