@@ -133,7 +133,8 @@ The assembly done using SOAPdenovo-GapCloser resulted in a very high number of u
 NUCmer is used for the alignment of multiple closely related nucleotide sequences. In this project I used MUMmer to compare the genome I assembled with SOAPdenovo and SPAdes with the reference genome.
 
 The following figures show plots comparing the assemblies with the reference (Figure E, Figure C and Figure D). 
-When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. 
+When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. According to the [MUMmer manual](http://mummer.sourceforge.net/manual/) "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right".  
+
 Figure E doesn't show major differences between the assembly done by SOAPdenovo before (A) and after using GapCloser (B). Both graphs seem almost identical, with B showing fewer dots.
  
 
@@ -141,6 +142,7 @@ Figure E doesn't show major differences between the assembly done by SOAPdenovo 
 |:--:| 
 | Figure E. *Plot comparing A) SOAPdenovo assembly with B) the same assembly after using GapCloser (using NUCmer and mummerplot). The reference is on the x-axis and the query (assemblies) is on the y-axis* |
 
+Figure D shows a fairly straight line and fewer dots than Figure C.
 
 | ![nucmer from gapcloser](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/gapcloser_mummer.png) | 
 |:--:| 
@@ -150,14 +152,9 @@ Figure E doesn't show major differences between the assembly done by SOAPdenovo 
 |:--:| 
 | Figure D. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
 
-According to the plot shown in Figure D, the two sequences seem fairly identical (he [MUMmer manual](http://mummer.sourceforge.net/manual/) says that "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right")
-
-
-
 ----
--> SPAdes giving better results than SOAPdenovo is supported by Gurevich et al (2013).
+Looking at the results from QUAST and MUMmer, it seems like SPAdes produced a better alignment, which is corroborated by the results from Gurevich et al (2013)
 
-----
 
 # Transcriptome Assembly
 ## Trinity
