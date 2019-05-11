@@ -132,17 +132,19 @@ The assembly done using SOAPdenovo-GapCloser resulted in a very high number of u
 
 NUCmer is used for the alignment of multiple closely related nucleotide sequences. In this project I used MUMmer to compare the genome I assembled with SOAPdenovo and SPAdes with the reference genome.
 
-The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure C and Figure D, respectively).  
+The following figures show plots comparing the assemblies with the reference (Figure E, Figure C and Figure D). 
 When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. 
+Figure E doesn't show major differences between the assembly done by SOAPdenovo before (A) and after using GapCloser (B). Both graphs seem almost identical, with B showing fewer dots.
+ 
 
 | ![soap vs gapcloser](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/mummerplot_gaplocser_soapdenovo_new.png)| 
 |:--:| 
 | Figure E. *Plot comparing A) SOAPdenovo assembly with B) the same assembly after using GapCloser (using NUCmer and mummerplot). The reference is on the x-axis and the query (assemblies) is on the y-axis* |
 
 
-| *add plot once it's ready* | 
+| ![nucmer from gapcloser](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/gapcloser_mummer.png) | 
 |:--:| 
-| Figure C. *Plot comparing SOAPdenovo assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo result) is on the y-axis* |
+| Figure C. *Plot comparing the SOAPdenovo-GapCloser assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SOAPdenovo-Gapcloser result) is on the y-axis* |
 
 | ![nucmer from SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/spades_mummer.png) | 
 |:--:| 
