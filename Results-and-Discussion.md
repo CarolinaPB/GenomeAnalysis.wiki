@@ -118,7 +118,7 @@ Because SOAPdenovo-GapCloser seems like an improvement from SOAPdenovo, I'll use
 ### SOAPdenovo-GapCloser vs SPAdes
 As can be seen in Figure B, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo-GapCloser (2706 contigs vs 9665 in SOAPdenovo-GapCloser and the length of the largest contig is 91776 vs 16922 - Figure B and Figure A).  
 SPAdes also shows a larger N50 (5771 in SPAdes vs 834 in SOAPdenovo-GapCloser)(Figure A and [full report](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/report.txt)). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly.  
-The assembly done using SOAPdenovo-GapCloser resulted in a very high number of uncalled bases (N's) (1933259 vs 7963 in SPAdes, see [full report](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/report.txt) ).
+The assembly done using SOAPdenovo-GapCloser resulted in a very high number of uncalled bases (N's) (21472 N's per 100kbp vs 210.7 in SPAdes - Figure B).
 
 | ![Quast comparison](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/quast_reference_spades_soapdenovo_gapcloser.png) | 
 |:--:| 
