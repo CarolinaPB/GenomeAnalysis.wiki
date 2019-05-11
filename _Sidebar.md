@@ -9,7 +9,7 @@
      * [Refine SOAPdenovo Assembly with GapCloser](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#refine-soapdenovo-assembly-with-gapcloser)
      * [SPAdes](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#spades)
   * [Assembly Evaluation](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#assembly-evaluation)
-     * [Quast](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#quast)
+     * [QUAST](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#quast)
      * [MUMmer](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#mummer)
 * [[Scripts]]
 * [[Daily log]]
