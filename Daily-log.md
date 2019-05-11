@@ -51,7 +51,8 @@ Still having "disk quota exceeded"
 
 ### 10/05/2019
 Working on the wiki.  
-Still having some problems with "disk quota exceeded".  
+Still having some problems with "disk quota exceeded".    
+
 Running soapdenovo with the filling gaps option. --> not working
 Running GapCloser with my first run of SOAPdenovo
 
