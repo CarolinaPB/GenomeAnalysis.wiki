@@ -115,7 +115,7 @@ According to Figure B, the assembly done using SOAPdenovo resulted in a very hig
 |:--:| 
 | Figure B. *Comparison statistics between the reference assembly and the assembly done with SOAPdenovo (with and without using gapcloser) and with SPAdes. SOAPdenovo_broken, SOAPdenovo_gapcloser_broken and SPAdes_broken are split versions of assemblies added by QUAST (split by continuous fragments of N's of length ≥ 10).* |
 
-| ![Nx graph](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/full_output/basic_stats/Nx_plot.png) | 
+| ![Nx graph](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/Nx_plot.png) | 
 |:--:| 
 | Figure A. *Nx graph for SOAPdenovo and SPAdes. SPAdes has a much higher N50 than SOAPdenovo.* |
 
