@@ -111,9 +111,9 @@ As can be seen in Figure B, SPAdes seems to have the best results in almost all 
 SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure A). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly. Figure A and Figure B also show that SPAdes has the largest contig with 91776bp.
 According to Figure B, the assembly done using SOAPdenovo resulted in a very high number of uncalled bases (N's) - 3871222 vs 7963 in SPAdes.
 
-| ![Quast comparison](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/Quast_reference_spades_soapdenovo.png) | 
+| ![Quast comparison](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/quast_reference_spades_soapdenovo_gapcloser.png) | 
 |:--:| 
-| Figure B. *Comparison statistics between the reference assembly and the assembly done with SOAPdenovo and with SPAdes. SOAPdenovo_broken and SPAdes_broken are split versions of assemblies added by Quast (split by continuous fragments of N's of length ≥ 10).* |
+| Figure B. *Comparison statistics between the reference assembly and the assembly done with SOAPdenovo (with and without using gapcloser) and with SPAdes. SOAPdenovo_broken, SOAPdenovo_gapcloser_broken and SPAdes_broken are split versions of assemblies added by QUAST (split by continuous fragments of N's of length ≥ 10).* |
 
 | ![Nx graph](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/full_output/basic_stats/Nx_plot.png) | 
 |:--:| 
