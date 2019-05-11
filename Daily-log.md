@@ -29,7 +29,8 @@ Ran Nucmer and mummerplot on the result from gapcloser (from SOAPdenovo) and spa
 Starting results/discussion
 ### 07/05/2019
 Running Maker2 on spades and soadenovo results and with the subsetted data from the paper
-First run with the paper data finished.
+First run with the paper data finished.  
+Maker2 on SPAdes didn't work -> timeout 
 ### 08/05/2019
 Working on the wiki. Fixing issues with git. Having problems with disk quota exceeded. Accidentally removed directory with output from GapCloser and scaffolds.fasta file from SPAdes results. Trying Bandage ("Bandage is a program for visualising de novo assembly graphs.)"
 
