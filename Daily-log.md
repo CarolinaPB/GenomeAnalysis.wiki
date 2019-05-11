@@ -64,4 +64,6 @@ Working on wiki.
 - [X] run maker GapCloser (1st round) - running
 - [X] run Nucmer and mummerplot on the SOAPdenovo-GapCloser
 - [X] run second round of maker2 on the data from the paper (first training)
-- [ ] run third round of maker2 on the data from the paper (second training)
+- [X] run third round of maker2 on the data from the paper (second training)  
+
+Finished SNAP training. Working on Augustus training -> for data from paper
