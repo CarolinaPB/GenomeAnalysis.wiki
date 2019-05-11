@@ -61,3 +61,5 @@ Working on wiki.
 - [X] run maker SPADES (1st round) - running 
 - [X] run maker GapCloser (1st round) - running
 - [X] run Nucmer and mummerplot on the SOAPdenovo-GapCloser
+- [X] run second round of maker2 on the data from the paper (first training)
+- [ ] run third round of maker2 on the data from the paper (second training)
