@@ -130,11 +130,15 @@ The assembly done using SOAPdenovo-GapCloser resulted in a very high number of u
 
 ## MUMmer
 
-**CHANGE PICTURES AND ADD NEW**. 
 NUCmer is used for the alignment of multiple closely related nucleotide sequences. In this project I used MUMmer to compare the genome I assembled with SOAPdenovo and SPAdes with the reference genome.
 
 The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure C and Figure D, respectively).  
 When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. 
+
+| ![soap vs gapcloser](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Result_nucmer/mummerplot_gaplocser_soapdenovo.png)| 
+|:--:| 
+| Figure E. *Plot comparing SOAPdenovo assembly with the same assembly after using GapCloser (using NUCmer and mummerplot). The reference is on the x-axis and the query (assemblies) is on the y-axis* |
+
 
 | *add plot once it's ready* | 
 |:--:| 
