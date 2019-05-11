@@ -35,15 +35,15 @@ Working on the wiki. Fixing issues with git. Having problems with disk quota exc
 
 To do:
 
-- [ ] Re-run SOAPdenovo with the command line option -F (to fill gaps) - [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_gaps)
+- [ ] ~~Re-run SOAPdenovo with the command line option -F (to fill gaps) - [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_gaps)~~
 
-- [ ] Run GapCloser   
+- [X] Run GapCloser   
      - [X] with the result from the first run of SOAPdenovo - [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/gapcloser.sh) (10/05/2019)
-     - [ ] with the result of the new SOAPdenovo run
+     - [ ] ~~with the result of the new SOAPdenovo run~~
 - [X] Re-run SPAdes (10/05/2019 - no need, found a back up of the missing file) 
-- [ ] Compare SOAPdenovo results before and after GapCloser
-- [ ] Compare reference - SPAdes - SOAPdenovo with Quast
-- [ ] Run Maker2 for SPAdes and SOAPdenovo (after GapCloser?)
+- [X] Compare SOAPdenovo results before and after GapCloser (11/05/2019)
+- [X] Compare reference - SPAdes - SOAPdenovo with Quast (11/05/2019)
+- [ ] ~~Run Maker2 for SPAdes and SOAPdenovo (after GapCloser?)~~
 
 ### 09/05/2019
 Working on the wiki.
@@ -57,7 +57,7 @@ Running GapCloser with my first run of SOAPdenovo
 
 ### 11/05/2019
 Working on wiki.
-- [ ] Compare assemblies with QUAST (soapdenovo, soapdenovo-gapcloser, spades, paper)
-- [ ] run maker SPADES (1st round)
-- [ ] run maker GapCloser (1st round)
+- [X] Compare assemblies with QUAST (soapdenovo, soapdenovo-gapcloser, spades, paper)
+- [X] run maker SPADES (1st round) - running 
+- [X] run maker GapCloser (1st round) - running
 - [ ] run Nucmer and mummerplot on the SOAPdenovo-GapCloser
