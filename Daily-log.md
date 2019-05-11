@@ -54,3 +54,9 @@ Working on the wiki.
 Still having some problems with "disk quota exceeded".  
 Running soapdenovo with the filling gaps option. --> not working
 Running GapCloser with my first run of SOAPdenovo
+
+### 11/05/2019
+Working on wiki.
+- [ ] Compare assemblies with QUAST (soapdenovo, soapdenovo-gapcloser, spades, paper)
+- [ ] run maker SPADES (1st round)
+- [ ] run maker GapCloser (1st round)
