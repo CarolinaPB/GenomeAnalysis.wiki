@@ -83,7 +83,8 @@ Contigs| 118342 | 24658637| 24658637 | 208| NA
 
 [Full statistics](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/3_Assembly_soapdenovo_dna/output49.scafStatistics)
 ## Refine SOAPdenovo Assembly with GapCloser
-*to be added*
+
+GapCloser was used to try to improve the assembly made with SOAPdenovo by filling gaps.
 
 [GapCloser manual](https://vcru.wisc.edu/simonlab/bioinformatics/programs/soap/GapCloser_Manual.pdf)
 
@@ -115,9 +116,9 @@ By briefly visually comparing the assembly file from SOAPdenovo with the SOAPden
 Because SOAPdenovo-GapCloser seems like an improvement from SOAPdenovo, I'll use it for the rest of the analysis.
 
 ### SOAPdenovo-GapCloser vs SPAdes
-As can be seen in Figure B, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo (2706 contigs vs 9754 in SOAPdenovo and total length 91776 vs 16922).  
-SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure A). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly. Figure A and Figure B also show that SPAdes has the largest contig with 91776bp.
-According to Figure B, the assembly done using SOAPdenovo resulted in a very high number of uncalled bases (N's) - 3871222 vs 7963 in SPAdes.
+As can be seen in Figure B, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo-GapCloser (2706 contigs vs 9665 in SOAPdenovo-GapCloser and the length of the largest contig is 91776 vs 16922 - Figure B and Figure A).  
+SPAdes also shows a larger N50 (5771 in SPAdes vs 834 in SOAPdenovo-GapCloser)(Figure A and [full report](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/report.txt)). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly.  
+The assembly done using SOAPdenovo-GapCloser resulted in a very high number of uncalled bases (N's) (1933259 vs 7963 in SPAdes, see [full report](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/report.txt) ).
 
 | ![Quast comparison](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/quast_reference_spades_soapdenovo_gapcloser.png) | 
 |:--:| 
@@ -128,6 +129,8 @@ According to Figure B, the assembly done using SOAPdenovo resulted in a very hig
 | Figure A. *Nx graph for SOAPdenovo, GapCloser (SOAPdenovo) and SPAdes. SPAdes has a much higher N50 than SOAPdenovo and GapCloser.* |
 
 ## MUMmer
+
+**CHANGE PICTURES AND ADD NEW**. 
 NUCmer is used for the alignment of multiple closely related nucleotide sequences. In this project I used MUMmer to compare the genome I assembled with SOAPdenovo and SPAdes with the reference genome.
 
 The following figures show plots comparing the SOAPdenovo assembly and the SPAdes assembly with the reference (Figure C and Figure D, respectively).  
