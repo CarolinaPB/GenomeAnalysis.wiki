@@ -104,9 +104,17 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 
 # Assembly Evaluation
 ## QUAST
-[QUAST](http://quast.bioinf.spbau.ru) was used to evaluate and compare the assemblies ran with SOAPdenovo and SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in *Transcriptomic and epigenomic characterization of the developing bat wing*). It's a tool that evaluates genome assemblies by computing several metrics.  
+[QUAST](http://quast.bioinf.spbau.ru) was used to evaluate and compare the assemblies ran with SOAPdenovo (before and after using GapCloser) and SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in *Transcriptomic and epigenomic characterization of the developing bat wing*). It's a tool that evaluates genome assemblies by computing several metrics. The assembly done with SOAPdenovo after using GapCloser will be referenced as SOAPdenovo-GapCloser.
 
+### SOAPdenovo vs SOAPdenovo-GapCloser
+I will start by comparing SOAPdenovo and SOAPdenovo-GapCloser.  
+By analysing Figure B, it seems that using GapCloser slightly improves the SOAPdenovo assembly regarding the genome fraction(%) (total number of aligned bases aligned in the reference divided by the genome size), the duplication ratio (number of aligned bases in the assembly divided by number of aligned bases in the reference), the largest alignment, the total aligned length and the number of uncalled bases (Ns).  
+Some of the metrics seem to be worse after using GapCloser, like the mismatches per 100kbp and the indels per 100 kbp.   
+As expected, by using GapCloser (closes the gaps that appear during the assembly), the largest alignment and the total alignment length improved, and the number of Ns per 100 kbp decreased. It can also be observed that the number of contigs was reduced (some contigs were joined by GapCloser).  
+By briefly visually comparing the assembly file from SOAPdenovo with the SOAPdenovo-GapCloser, it can be noted that the file corresponding to SOAPdenovo-GapCloser shows less and smaller gaps.   
+Because SOAPdenovo-GapCloser seems like an improvement from SOAPdenovo, I'll use it for the rest of the analysis.
 
+### SOAPdenovo-GapCloser vs SPAdes
 As can be seen in Figure B, SPAdes seems to have the best results in almost all metrics. It has fewer but longer contigs than SOAPdenovo (2706 contigs vs 9754 in SOAPdenovo and total length 91776 vs 16922).  
 SPAdes also shows a larger N50 (5771 in SPAdes vs 871 in SOAPdenovo and Figure A). N50 is the contig length such that using longer or equal length contigs produces 50% of the assembly. Figure A and Figure B also show that SPAdes has the largest contig with 91776bp.
 According to Figure B, the assembly done using SOAPdenovo resulted in a very high number of uncalled bases (N's) - 3871222 vs 7963 in SPAdes.
@@ -117,9 +125,8 @@ According to Figure B, the assembly done using SOAPdenovo resulted in a very hig
 
 | ![Nx graph](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/5_Quast/Nx_plot.png) | 
 |:--:| 
-| Figure A. *Nx graph for SOAPdenovo and SPAdes. SPAdes has a much higher N50 than SOAPdenovo.* |
+| Figure A. *Nx graph for SOAPdenovo, GapCloser (SOAPdenovo) and SPAdes. SPAdes has a much higher N50 than SOAPdenovo and GapCloser.* |
 
-*results to be added*
 ## MUMmer
 NUCmer is used for the alignment of multiple closely related nucleotide sequences. In this project I used MUMmer to compare the genome I assembled with SOAPdenovo and SPAdes with the reference genome.
 
