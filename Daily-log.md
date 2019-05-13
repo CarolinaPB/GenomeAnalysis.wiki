@@ -61,9 +61,12 @@ Running GapCloser with my first run of SOAPdenovo
 Working on wiki.
 - [X] Compare assemblies with QUAST (soapdenovo, soapdenovo-gapcloser, spades, paper)
 - [X] run maker SPADES (1st round) - running 
-- [X] run maker GapCloser (1st round) - running
+- [X] run maker GapCloser (1st round) - running - problems with disk quota exceeded. Decided to only run Maker with SPAdes for now (12/05/2019)
 - [X] run Nucmer and mummerplot on the SOAPdenovo-GapCloser
-- [X] run second round of maker2 on the data from the paper (first training)
-- [X] run third round of maker2 on the data from the paper (second training)  
+- [X] run second round of maker2 on the data from the paper (first training SNAP)
+- [X] run third round of maker2 on the data from the paper (second training SNAP)  
 
 Finished SNAP training. Working on Augustus training -> for data from paper
+
+### 12/05/2019
+Having problem with converting format from SNAP to a format that can be used by AUGUSTUS.
