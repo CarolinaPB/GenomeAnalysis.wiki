@@ -72,5 +72,5 @@ Finished SNAP training. Working on Augustus training -> for data from paper
 Having problem with converting format from SNAP to a format that can be used by AUGUSTUS.
 
 ### 13/05/2019
-Finished Augustus training -> data from paper
+Finished Augustus training -> data from paper  
 Trying GeneMark 
