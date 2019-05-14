@@ -159,7 +159,18 @@ Looking at the results from QUAST and MUMmer, it seems like SPAdes produced a be
 # Transcriptome Assembly
 ## Trinity
 
+# Genome Annotation
+## Maker2
+For the genome annotation I used Maker2, and used SNAP and AUGUSTUS as gene predictors.
+The entire process is described in [this file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.txt).
 
+Maker output:  
+
+* .gff - contains all annotations and evidence alignments in GFF3 format. This is the important file for use with Apollo or GBrowse.
+* .transcripts.fasta - contains the transcript sequencesfor MAKER produced gene annotations.
+* .proteins.fasta files - contains the protein sequences for MAKER produced gene annotations.
+* run.log - If you change settings and rerun MAKER on the same dataset, or if you are running a job on an entire genome and the system fails, this file lets MAKER know what analyses need to be deleted, rerun, or can be carried over from a previous run. One advantage of this is that rerunning MAKER is extremely fast, and your runs are virtually immune to all system failures.
+* theVoid.NW_015504334.1 is a directory that contains raw output files from all the programs MAKER runs
 
 
 # References
