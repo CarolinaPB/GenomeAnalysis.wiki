@@ -74,3 +74,9 @@ Having problem with converting format from SNAP to a format that can be used by 
 ### 13/05/2019
 Finished Augustus training -> data from paper  
 Trying GeneMark 
+
+### 14/05/2019
+Wiki and looking into BWA and TopHat
+
+### 15/05/2019
+Ran bowtie and running TopHat 
