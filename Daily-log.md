@@ -79,7 +79,7 @@ Trying GeneMark
 Wiki and looking into BWA and TopHat
 
 ### 15/05/2019
-Ran bowtie and running TopHat --didn't work and should not use bowtie for this
+Ran bowtie and running TopHat -> bowtie ran with wrong parameters (16/05/2019)
 
 ### 16/05/2019
-running TopHat
+running bowtie and TopHat
