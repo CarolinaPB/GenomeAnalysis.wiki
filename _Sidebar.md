@@ -2,6 +2,7 @@
 * [[Introduction]]
 * [[Project plan]]
 * [[Data]]
+* [Sample ID | tissue | development stage](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Sample-ID--%7C-tissue-%7C-development-stage)
 * [[Results and Discussion]]
   * [Initial quality assessment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#initial-quality-assessment)
   * [DNA Assembly](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#dna-assembly)  
