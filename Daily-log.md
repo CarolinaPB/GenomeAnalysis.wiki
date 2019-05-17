@@ -83,3 +83,6 @@ Ran bowtie and running TopHat -> bowtie ran with wrong parameters (16/05/2019)
 
 ### 16/05/2019
 running bowtie and TopHat
+
+### 17/05/2019
+ran htseq-count
