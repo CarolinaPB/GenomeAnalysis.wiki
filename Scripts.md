@@ -16,3 +16,5 @@ Assembly evaluation | [Quast](https://github.com/CarolinaPB/GenomeAnalysis/blob/
 Annotation bash | [Maker2](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/6_Maker2_paper/run_1/run_maker.sh)
 Annotation options example| [Maker2 - paper](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/6_Maker2_paper/run_1/maker_opts.ctl)
 Annotation full explanation | [Maker2 (with SNAP and AUGUSTUS gene prediction)](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.txt)
+Alignment | [TopHat](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/tophat.sh)
+Diff expression analysis (count number of genes)|[HTSeq-count](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/htseq.sh)
