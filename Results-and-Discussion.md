@@ -1,3 +1,11 @@
+# _De novo_ Genome Assembly
+In Genome assembly a large number of DNA sequence fragments is used to reconstruct the target genome. When talking about _de novo_ genome assembly, it is assumed there is no prior knowledge about that genome. There's no knowledge about the sequence length, layout or composition. 
+
+Eckalbar et. al (2016) performed whole genome sequencing (WGS), RNA-seq and ChIP-seq on developing bat forelimbs and hindlimb at three developmental stages (CS15, CS16 and CS17). See [data](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Data).  
+Because of time constraints, only WGS and RNA-seq will be used in the following analysis.
+
+The first step is to collect the DNA, break it up into small fragments and sequence it.  
+For this assembly, whole genome assembly was performed
 # Initial quality assessment
 ## Looking at the results from FastQC (DNA)
 FastQC gives us a quick and simple way to check the quality of our reads.  
@@ -62,7 +70,7 @@ Adapted from:
 * [FastQC tutorial and FAQ](https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/)
 * [FastQC analysis modules help ](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/)
 
-# DNA Assembly
+# DNA Assembly  
 ## SOAPdenovo
 SOAPdenovo is a novel short-read assembly method that can build a de novo draft assembly for the human-sized genomes. The program is specially designed to assemble Illumina GA short reads. It creates new opportunities for building reference sequences and carrying out accurate analyses of unexplored genomes in a cost effective way.
 ### Most relevant output files:
