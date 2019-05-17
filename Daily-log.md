@@ -87,3 +87,4 @@ Running bowtie and TopHat
 ### 17/05/2019
 Ran htseq-count   
 Looking into DESeq2
+Running TopHat again for each limb/dev stage 
