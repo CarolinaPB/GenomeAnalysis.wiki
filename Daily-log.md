@@ -85,6 +85,9 @@ Ran bowtie and running TopHat -> bowtie ran with wrong parameters (16/05/2019)
 Running bowtie and TopHat
 
 ### 17/05/2019
-Ran htseq-count   
+Ran htseq-count for the whole RNA data
 Looking into DESeq2
 Running TopHat again for each limb/dev stage 
+
+### 18/05/2019
+Trying to run htseq count for each limb/dev stage combination --> only worked for cs17 + forelimb
