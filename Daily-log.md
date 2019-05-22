@@ -103,4 +103,6 @@ Looking into DESeq2. Problems running
 Start blast on the 129 predicted genes to find what they are
 
 ### 22/05/2019
-Associating predicted genes with actual genes
+Associating predicted genes with actual genes.  
+Added README files to the main directories.
+Updated structure of maker2_commands.md.
