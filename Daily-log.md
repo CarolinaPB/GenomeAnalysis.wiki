@@ -91,3 +91,16 @@ Running TopHat again for each limb/dev stage
 
 ### 18/05/2019
 Trying to run htseq count for each limb/dev stage combination --> only worked for cs17 + forelimb
+
+### 19/05/2019
+Looking into DESeq2
+
+### 20/05/2019
+running htseq-count for each limb/dev stage combination only with paired reads (using paired + unpaired was giving problems)
+
+### 21/05/2019
+Looking into DESeq2. Problems running
+Start blast on the 129 predicted genes to find what they are
+
+### 22/05/2019
+Associating predicted genes with actual genes
