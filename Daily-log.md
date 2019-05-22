@@ -106,3 +106,4 @@ Start blast on the 129 predicted genes to find what they are
 Associating predicted genes with actual genes.  
 Added README files to the main directories.
 Updated structure of maker2_commands.md.
+Working on the differential expression analysis with DESeq2
