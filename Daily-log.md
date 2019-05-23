@@ -107,3 +107,7 @@ Associating predicted genes with actual genes.
 Added README files to the main directories.
 Updated structure of maker2_commands.md.
 Working on the differential expression analysis with DESeq2
+
+### 23/05/2019
+Finishing DESeq2 analysis.
+Biological interpretation
