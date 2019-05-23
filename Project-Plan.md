@@ -1,4 +1,4 @@
-Week|Done|Step|Software|Run time|N cores|Status
+Week|Done|Step|Software|Predicted run time|N cores|Status
 ----|----|-------|----|----|-----|-
 W14|-|Poject planning|-|-|-|In progress
 W14|W14|Trimming DNA|Trimmomatic|1-10min/ file|2|Provided
