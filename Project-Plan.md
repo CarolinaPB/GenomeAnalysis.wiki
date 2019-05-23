@@ -18,10 +18,9 @@ W15|W18|Assembly evaluation|nucmer + MUMerplot|< 5min|1|Complete
 W15|-|Assembly evaluation|BCFtools|~1h|1|-
 W16|W17|Transcriptome assembly|Trinity|1.5h|2|Complete
 W17|W20|Annotation|Maker2|1st round:3.5h, following rounds:30-60min|4|Complete
-W18|-|Alignment|BLAST|-|-|-
+W18|23|Annotation|BLAST|-|-|Complete
 W18|-|Mapping (GWS)|BWA|1.5h|2|-
 W18|-|Mapping (ChIP-seq)|BWA|~2 min|2|-
-W18|-|Mapping|TopHat|5-30min|2|-
-W18|-|Read count|HTSeq|< 5min|1|-
-W19|-|Tests for differential expression|DESeq2 (R)|-|-|-
-W19|-|Clustering for similarly expressed genes|hclust (r)|-|-|-
+W18|22|Mapping|TopHat|5-30min|2|Complete
+W18|22|Read count|HTSeq|< 5min|1|Complete
+W19|23|Tests for differential expression|DESeq2 (R)|-|-|Complete
