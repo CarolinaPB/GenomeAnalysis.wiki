@@ -1,5 +1,9 @@
-Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. 2013, "QUAST: Quality assessment tool for genome assemblies", Bioinformatics, vol. 29, no. 8, pp. 1072-1075.
-* Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170.  
-* Nurk, S., Bankevich, A., Antipov, D., Gurevich, A., Korobeynikov, A., Lapidus, A., . . . Pevzner, P. A. (2013). Assembling genomes and mini-metagenomes from highly chimeric reads. Paper presented at the , 7821 158-170. doi:10.1007/978-3-642-37195-0_13  
-* Luo, R., Liu, B., Xie, Y., Li, Z., Huang, W., Yuan, J., . . . Wang, J. (2012). SOAPdenovo2: An empirically improved memory-efficient short-read de novo assembler. Gigascience, 1(1), 18-18. doi:10.1186/2047-217X-1-18  
-* Andrews S. (2010). FastQC: a quality control tool for high throughput sequence data. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc
+Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. 2013, "QUAST: Quality assessment tool for genome assemblies", Bioinformatics, vol. 29, no. 8, pp. 1072-1075.  
+  
+Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170.   
+
+Nurk, S., Bankevich, A., Antipov, D., Gurevich, A., Korobeynikov, A., Lapidus, A., . . . Pevzner, P. A. (2013). Assembling genomes and mini-metagenomes from highly chimeric reads. Paper presented at the , 7821 158-170. doi:10.1007/978-3-642-37195-0_13  
+
+Luo, R., Liu, B., Xie, Y., Li, Z., Huang, W., Yuan, J., . . . Wang, J. (2012). SOAPdenovo2: An empirically improved memory-efficient short-read de novo assembler. Gigascience, 1(1), 18-18. doi:10.1186/2047-217X-1-18  
+
+Andrews S. (2010). FastQC: a quality control tool for high throughput sequence data. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc
