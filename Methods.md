@@ -1,4 +1,9 @@
+In this section I will reffer to several scripts.  If you're using UPPMAX/Rackham it's important you load the relevant modules before running a script. If running on the command line run ```module load MODULE``` before you run the actual command. If you're running a sbatch job, add ```module load MODULE``` before the code you want to run. All the scripts I show contain the relevant modules to load. If you don't know which module to load, check the script linked in that section.
+
+----
 The first step was checking the quality of the reads and trimming the RNA-seq reads that had not been trimmed beforehand.
+
+
 # Quality Assessment
 In order to look at the quality of the reads, FastQC (Andrews S., 2010) was used. It gives a quick and simple way to check the read quality.  
 The scripts used can be found here: [dna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc.sh) and [rna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc_rna.sh).  
@@ -249,3 +254,275 @@ When compared assemblies agree, a line or dot is plotted. The forward matches ar
 # Transcriptome assembly
 
 In order to study the differential expression of the genes that could be involved in the morphological divergence in bat limb development, it's important to look at the transcriptome. In this study, the transcriptome from bat forelimb and hindlimb at three sequential developental stages (CS15, CS16 and CS17) was used.
+
+[Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) was used to assembly the transcriptome.  
+Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly, applied sequentially to process large volumes of RNA-seq reads.
+I ran Trinity two times, one for [unpaired reads](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/trinity_sbatch_single.sh) and one for [pair ended reads](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/trinity_sbatch.sh).
+
+Unpaired:
+
+```sh
+Trinity --seqType fq --max_memory 2G \
+--single file1_1U.fastq.gz,file2_1U.fastq.gz,\
+--output output/directory
+```
+
+
+Paired:
+```sh
+Trinity --seqType fq --max_memory 2G \
+--left file1_1P.fastq.gz,file2_1P.fastq.gz, \
+--right file1_2P.fastq.gz,file2_2P.fastq.gz \
+--output output/directory
+```
+
+* **--seqType** type of reads, in my case they are fq
+* **--max_memory** suggested max memory to be used (in Gb of RAM)
+* **--single** single reads (one or more files separated by comma)
+* **--left** left reads (one or more files separated by comma)
+* **--rigth** rigth reads (one or more files separated by comma)
+* **--output** output directory
+
+Trinity outputs several files but *Trinity.fasta* is the one that will be used for further analysis.  Because I ran unpaired and paired reads in different runs, after getting a *Trinity.fasta* for each I concatenated them into one file.
+
+Trinity groups transcripts into clusters based on shared sequence content (can be loosely reffered as a "gene").   
+
+Example of the content of one *Trinity.fasta* entry:
+
+```
+TRINITY_DN66_c2_g1_i1 len=231 path=[0:0-230]
+TGTACATGGATGGTTTAAAAAAGCCAACTGTTCCCTGGCCAGGCGTGGCTCAGTGGTTGAGCATTGACCTAGGATTTAGGAGATCTCCGTTGGATTCCCGGTCAGGGCACACGTCCGGGTTGTGGGCTCGATCCCCAGTCGGGGGCGTGCAGGAGGCAGCCGATCAATGACTCTCATCATTGACGTTTCAATCTCTCCCCCTCCCCCTTCCTCTCTCTGAAATCAATAAAG
+```
+TRINITY_DN66_c2_g1_i1 means Trinity cluster "TRINITY_DN66_c2", gene "g1" and isoform "i1". "TRINITY_DN66_c2_g1" is considered a gene ID and TRINITY_DN66_c2_g1_i1 the isoform ID.
+
+The Path information stored in the header ("path=[0:0-230]") indicates the path traversed in the Trinity compacted de Bruijn graph to construct that transcript.
+
+
+# Genome annotation
+
+Having the *de novo* genome and transcriptome assembly, we can now do genome annotation.  
+For this, I used **Maker2**, following the pipeline described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/), with some modifications. [This file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.md) shows all the steps I took.  
+Maker identifies repeats, aligns ESTs and proteins to a genome, produces ab-initio gene predictions and automatically synthesizes this data into gene annotations having evidence-based quality values. It is also easily trainable, since the outputs of the first runs can be used to automatically retrain the gene prediction algorithm.
+Maker can use several gene predictors, I used SNAP and AUGUSTUS.
+The genome I use from now is the subset of the reference genome the students were given.
+
+
+My pipeline, with some modifications to the original pipeline described in the page linked above:
+1. Run MAKER with EST evidence
+2. Train SNAP based on results from Step 1
+3. Run MAKER with the training results from Step 2
+4. Train SNAP a second time with results from Step 3
+5. Run MAKER with the training results from Step 4
+6. Train AUGUSTUS
+7. Run again like 5 but include AUGUSTUS training file and set keep_preds=1
+
+#### Setting up
+
+The first step is to create control files for MAKER. They will tell MAKER how to run and where to find additional software.  
+In the directory you want to run maker in:
+```sh
+maker -CTL
+```
+
+This command creates three files, but in this pipeline we'll only be changing the *maker_opts.ctl* file.
+
+Open *maker_opts.ctl* and change the following lines:
+```sh
+genome=reference.fasta
+
+organism_type=eukaryotic
+
+est=trinity_concat.fasta
+
+est2genome=1
+```
+* **est2genome=1** enables gene prediction based only on RNA evidence
+
+Run the following command in the same directory as the control files
+```sh
+maker
+```
+
+A \**.maker.output* directory will be created
+
+#### Training SNAP
+In this step we're going to train the first gene predictor, SNAP with the results from the previous step.  
+In order to do this, we need to extract the results from the first maker run.
+Move to the \**.maker.output* directory and run:
+
+```sh
+gff3_merge -d reference_master_datastore_index.log
+```
+
+This command creates a GFF3 file containing all the preliminary gene preditions created in the first run.
+
+##### Generating the necessary files for training SNAP
+```sh
+maker2zff reference.all.gff
+```
+
+This script (which comes with MAKER) will create two files:
+* **genome.ann** and **genome.dna** which contain information about the gene sequences (such as exons and introns) as well as the actual DNA sequences.
+
+Look for errors
+
+```sh
+fathom genome.ann genome.dna -validate > snap_validate_output.txt
+```
+------
+###### If there are errors:
+
+```sh
+cat snap_validate_output.txt | grep "error"
+```
+should give something like this:
+```sh
+scaff40651: MODEL6064 16223 17246 5 + errors(1): cds:internal_stop warnings(2): split-start exon-1:short(1)
+```
+
+Do this:
+```sh
+grep -vwE "MODEL6064" genome.ann > genome.ann2
+```
+
+Rerunning fathom should now show no errors:
+```sh
+fathom genome.ann2 genome.dna -validate
+```
+----------
+
+Create the remaining input files for training SNAP
+```sh
+fathom genome.ann genome.dna -categorize 1000
+fathom uni.ann uni.dna -export 1000 -plus
+forge export.ann export.dna
+```
+##### Train SNAP
+Now we have everything ready to train SNAP with hmm-assembler (which comes with SNAP):
+
+```sh
+hmm-assembler.pl reference.fasta . > reference.hmm
+```
+
+#### Second Run
+
+To base the predictions in the second MAKER run only on SNAP remove the filepaths to est evidence or set the flags for est2genome=0.
+
+Open *maker_opts.ctl* (in the directory where the control files are) and change the following lines:
+```sh
+snaphmm=reference.maker.output/reference.hmm
+
+est2genome=0
+```
+
+In the control files directory run
+```sh
+maker
+```
+----
+
+#### Repeat *Training SNAP* and *Second Run*
+
+I trained SNAP twice. It's important that we don't overtrain it.
+
+-----
+#### Train AUGUSTUS
+First you need to convert the SNAP ZFF files to GBK files.
+Use this [script](https://github.com/hyphaltip/genome-scripts/blob/master/gene_prediction/zff2augustus_gbk.pl) to do the conversion.
+
+The script needs to be run in the directory containing the export.ann and export.dna files. The easiest way is to download it into this same directory and run:
+
+```sh
+chmod +x ./zff2augustus_gbk.pl # if needed
+
+cpan Bio::DB::Fasta
+
+./zff2augustus_gbk.pl > augustus.gbk
+```
+
+You'll need to split the now created *augustus.gbk* file into a training and a test set.
+
+First, count the number of genes:
+```sh
+grep "LOCUS" augustus.gbk| wc -l
+```
+
+I used half of my genes for training and half for testing. The script will use the number of genes you add in the following script for training AUGUSTUS and the rest for testing it.
+
+```sh
+perl randomSplit.pl augustus.gbk 14
+```
+----
+
+The original pipeline has a step where it creates a new species for AUGUSTUS training:
+```sh
+new_species.pl --species=my_species
+```
+This command was not working when I first tried, so I used human as species.
+
+-----
+
+Train AUGUSTUS with the training set file, evaluate the training and save the output of this testto a file for later reference:
+```sh
+etraining --species=human augustus.gbk.train
+augustus --species=human augustus.gbk.test | tee first_training.out
+```
+
+
+Improve prediction parameters of the models using the optimize_augustus.pl:
+
+This step was needed for UPPMAX/Rackham. In your \**.maker.output* directory, create a new folder:
+
+```sh
+mkdir config
+```
+
+Copy the directory with all the species (or just "human" and "generic" ) and change the permissions of *species/human/*:
+```sh
+cp -r /sw/apps/bioinfo/augustus/3.2.3/rackham/config/* config/
+chmod -R 0777 species/human/
+```
+
+Export the new AUGUSTUS config path (Or add to the batch script (before the maker command) if you're running a sbatch script):
+
+```sh
+export AUGUSTUS_CONFIG_PATH="Path/to/*.maker.output/config"
+```
+
+Run:
+```sh
+optimize_augustus.pl --species=human augustus.gbk.train
+```
+
+
+After this is done (this will take some time!) we can retrain and test AUGUSTUS with the optimized parameters and compare the results to the first run:
+
+```sh
+etraining --species=human augustus.gbk.train
+augustus --species=human augustus.gbk.test | tee second_training.out
+```
+#### Last MAKER run
+
+Open *maker_opts.ctl* (in the directory where the control files are) and change the following lines:
+
+```sh
+augustus_species=human
+
+keep_preds=1
+```
+
+Run maker for the last time:
+```sh
+maker   
+```
+After it's done check if there are any errors:
+
+```sh
+less sel2_NW_015504334_unziped_master_datastore_index.log
+```
+
+It should show:
+```
+NW_015504334.1  sel2_NW_015504334_unziped_datastore/88/48/NW_015504334.1/       STARTED
+NW_015504334.1  sel2_NW_015504334_unziped_datastore/88/48/NW_015504334.1/       FINISHED
+```
