@@ -1,7 +1,5 @@
-# Methods
-
 The first step was checking the quality of the reads and trimming the RNA-seq reads that had not been trimmed beforehand.
-## Quality Assessment
+# Quality Assessment
 In order to look at the quality of the reads, FastQC (Andrews S., 2010) was used. It gives a quick and simple way to check the read quality.  
 The scripts used can be found here: [dna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc.sh) and [rna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc_rna.sh).  
 I only specified the file and the output directory:
@@ -11,7 +9,7 @@ fastqc filename.fastq.gz -o output/directory
 FastQC gives a report with several metrics. In the [Results and Discussion](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion) I will go through per base sequence quality, per base sequence content, per sequence GC content, per base N content, sequence duplication levels, overrepresented sequences, adapter content and Kmer content and give a brief explanation on what they mean.
 
 
-## Trimming
+# Trimming
 
 The tool used for trimming the reads was Trimmomatic (Bolger et al, 2014). I ran a sbatch [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/rna_trimmomatic.sh).  
 This is what the command to run Trimmomatic looks like:
@@ -35,14 +33,14 @@ There are several parameters specified:
 * SLIDINGWINDOW: scan the read with a 4 base window and cut when the average quality per base falls below 15;
 * MINLEN: drops the read if it's smaller than 36bp after the previous steps have been done;
 
-## DNA Assembly
+# DNA Assembly
 
 In order to get the best assembly possible/ test different assemblers, two _de novo_ assemblies were done. One using [SOAPdenovo](https://github.com/aquaskyline/SOAPdenovo2)(Luo et al, 2012) and the second using SPAdes (Nurk et al, 2013).  
 
 **SOAPdenovo** is a novel short-read assembly method that can build a _de novo_ draft assembly for human-sized genomes. The program is specially designed to assemble Illumina GA short reads.  
 **SPAdes** is a new assembler for both single-cell and standard (multicell) assembly.
 
-### SOAPdenovo
+## SOAPdenovo
 In order to run **SOAPdenovo** I used this [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_bash.sh) and this [configuration file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_config.txt).  
 The first step is to prepare the configuration file. This has a global information section, which only contains the max_rd_len (any read longer than the specified here will be cut to this length) and several "blocks", one for each library.
 
