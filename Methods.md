@@ -518,7 +518,7 @@ maker
 After it's done check if there are any errors:
 
 ```sh
-less sel2_NW_015504334_unziped_master_datastore_index.log
+less reference_master_datastore_index.log
 ```
 
 It should show:
@@ -526,3 +526,10 @@ It should show:
 NW_015504334.1  sel2_NW_015504334_unziped_datastore/88/48/NW_015504334.1/       STARTED
 NW_015504334.1  sel2_NW_015504334_unziped_datastore/88/48/NW_015504334.1/       FINISHED
 ```
+
+MAKER outputs several files:
+* **\*.gff** contains all annotations and evidence alignments in GFF3 format.
+* **\*.transcripts.fasta**  contains the transcript sequences for MAKER produced gene annotations.
+* **\*.proteins.fasta**  contains the protein sequences for MAKER produced gene annotations.
+* **\*run.log**  If you change settings and rerun MAKER on the same dataset, or if you are running a job on an entire genome and the system fails, this file lets MAKER know what analyses need to be deleted, rerun, or can be carried over from a previous run. One advantage of this is that rerunning MAKER is extremely fast, and your runs are virtually immune to all system failures.
+* **theVoid.reference** is a directory that contains raw output files from all the programs MAKER runs
