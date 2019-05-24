@@ -2,9 +2,9 @@ The students of the Genome Analysis course were provided with four subsets of th
 
 For this project I will be using sel2.  
 Most of the data has been trimmed beforehand.
-The data trimmed by me was 
+The data trimmed by me were the sel2_SRR1719266 reads.
 
-It consists of:
+The data consists of:
 * WGS data
 * ChIP-seq data
 * RNA-seq data
