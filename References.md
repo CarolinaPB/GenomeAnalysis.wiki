@@ -8,4 +8,6 @@ Luo, R., Liu, B., Xie, Y., Li, Z., Huang, W., Yuan, J., . . . Wang, J. (2012). S
 
 Andrews S. (2010). FastQC: a quality control tool for high throughput sequence data. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc  
 
-Fan, L., Nusbaum, C., Haas, B. J., Chen, Z., Lindblad-Toh, K., Raychowdhury, R., . . . Uppsala universitet. (2011). Full-length transcriptome assembly from RNA-seq data without a reference genome. Nature Biotechnology, 29(7), 644-652. doi:10.1038/nbt.1883
+Fan, L., Nusbaum, C., Haas, B. J., Chen, Z., Lindblad-Toh, K., Raychowdhury, R., . . . Uppsala universitet. (2011). Full-length transcriptome assembly from RNA-seq data without a reference genome. Nature Biotechnology, 29(7), 644-652. doi:10.1038/nbt.1883  
+
+Holt, C., & Yandell, M. (2011). MAKER2: An annotation pipeline and genome-database management tool for second-generation genome projects. BMC Bioinformatics, 12(1), 491-491. doi:10.1186/1471-2105-12-491
