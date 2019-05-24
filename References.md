@@ -6,4 +6,6 @@ Nurk, S., Bankevich, A., Antipov, D., Gurevich, A., Korobeynikov, A., Lapidus, A
 
 Luo, R., Liu, B., Xie, Y., Li, Z., Huang, W., Yuan, J., . . . Wang, J. (2012). SOAPdenovo2: An empirically improved memory-efficient short-read de novo assembler. Gigascience, 1(1), 18-18. doi:10.1186/2047-217X-1-18  
 
-Andrews S. (2010). FastQC: a quality control tool for high throughput sequence data. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc
+Andrews S. (2010). FastQC: a quality control tool for high throughput sequence data. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc  
+
+Fan, L., Nusbaum, C., Haas, B. J., Chen, Z., Lindblad-Toh, K., Raychowdhury, R., . . . Uppsala universitet. (2011). Full-length transcriptome assembly from RNA-seq data without a reference genome. Nature Biotechnology, 29(7), 644-652. doi:10.1038/nbt.1883
