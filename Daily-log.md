@@ -111,3 +111,6 @@ Working on the differential expression analysis with DESeq2
 ### 23/05/2019
 Finishing DESeq2 analysis.
 Biological interpretation
+
+### 24/05/2019
+Working on wiki
