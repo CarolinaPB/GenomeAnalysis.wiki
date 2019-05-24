@@ -533,3 +533,5 @@ MAKER outputs several files:
 * **\*.proteins.fasta**  contains the protein sequences for MAKER produced gene annotations.
 * **\*run.log**  If you change settings and rerun MAKER on the same dataset, or if you are running a job on an entire genome and the system fails, this file lets MAKER know what analyses need to be deleted, rerun, or can be carried over from a previous run. One advantage of this is that rerunning MAKER is extremely fast, and your runs are virtually immune to all system failures.
 * **theVoid.reference** is a directory that contains raw output files from all the programs MAKER runs
+
+The most relevant file and the one that will be used further on is the \**.gff* file
