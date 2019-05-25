@@ -19,3 +19,6 @@ Kim, D., Pertea, G., Trapnell, C., Pimentel, H., Kelley, R., & Salzberg, S. L. (
 Love, M. I., Huber, W., & Anders, S. (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biology, 15(12), 550-550. doi:10.1186/s13059-014-0550-8
 
 Cooper GM. The Cell: A Molecular Approach. 2nd edition. Sunderland (MA): Sinauer Associates; 2000. The Complexity of Eukaryotic Genomes. Available from: https://www.ncbi.nlm.nih.gov/books/NBK9846/
+
+
+Treangen, T. J., & Salzberg, S. L. (2012). Repetitive DNA and next-generation sequencing: Computational challenges and solutions. Nature Reviews Genetics, 13(1), 36-46. doi:10.1038/nrg3117
