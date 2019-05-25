@@ -147,41 +147,37 @@ Figure 7 shows a fairly straight line and fewer dots than Figure 6.
 | Figure 7. *Plot comparing SPAdes assembly with the reference (using NUCmer and mummerplot). The reference is on the x-axis and the query (SPAdes result) is on the y-axis* |
 
 ----
-Looking at the results from QUAST and MUMmer, it seems like SPAdes produced a better alignment, which is corroborated by the results from Gurevich et al (2013)
+Looking at the results from QUAST and MUMmer, it seems like SPAdes produced a better alignment, which is corroborated by the results from Gurevich et al (2013).
+
+
+Because of time constraints, the annotation was done on the reference genome.
+
+
+Annotation was done following the **Maker2** pipeline (described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/) with some modifications that solve some issues I had and that make the pipeline work with UPPMAX/Rackham - the whole process is documented [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.md) and explained in the [Methods](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#genome-annotation) section).  
+Looking at the final \* *.gff* file the main features identified are: genes, mRNA, exons, CDS, three prime UTR and five prime UTR.
+
+
+Eukaryotic genomes are typically larger and more complex than prokaryote genomes. Despite this, genome size is not equivalent to genetic complexity.   There are several cases where less complex organisms have larger genomes.  
+Opposite to prokaryote cells, eukaryotic cells contain not only functional genes, but also large amounts of non-coding DNA.  
+Another factor that makes eukaryotic genomes more complex is alternative splicing, where one gene may code for different proteins, depending on how it is spliced. Genes in eukaryotes are usually made up of introns (non-coding sequences) and exons (coding sequences). After splicing, the mRNA consists only of exons. It's estimated that in higher eukaryotes' genes introns account for about 10 times more DNA than exons (Cooper, G.M., 2000).  
+Eukaryotic genomes are also known for being in large part made of highly repeated non-coding DNA sequences. These repeated sequences create ambiguities in an alignment and in an assembly, which can produce biases and errors when intterpreting the results (Treangen and Salzberg, 2012).  
+In *de novo* assemblies, repeats longer than the read length create gaps. Since the read lengths are short the assemblies are very fragmented.   
+Both SPAdes and SOAPdenovo are de Bruijn graph assemblers. The assemblers produce graphs in order to reconstruct the genome.  The repeats will create branches in these graphs and the assemblers will have to "guess" which one is correct (Treangen and Salzberg, 2012).
 
 
 
 
---------
-
-# Transcriptome Assembly
-## Trinity
-
-# Genome Annotation
-## Maker2
-For the genome annotation I used Maker2, and used SNAP and AUGUSTUS as gene predictors.
-The entire process is described in [this file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.txt).
-
-Maker output:
-
-* .gff - contains all annotations and evidence alignments in GFF3 format. This is the important file for use with Apollo or GBrowse.
-* .transcripts.fasta - contains the transcript sequencesfor MAKER produced gene annotations.
-* .proteins.fasta files - contains the protein sequences for MAKER produced gene annotations.
-* run.log - If you change settings and rerun MAKER on the same dataset, or if you are running a job on an entire genome and the system fails, this file lets MAKER know what analyses need to be deleted, rerun, or can be carried over from a previous run. One advantage of this is that rerunning MAKER is extremely fast, and your runs are virtually immune to all system failures.
-* theVoid.NW_015504334.1 is a directory that contains raw output files from all the programs MAKER runs
-
+-------
 # Genome Alignment
 
 TopHat was used to align the RNA-seq reads to the genome assembly.
 TopHat was ran once for every development stage and tissue combination (CS15/hindlimb, CS15/forelimb, CS16/hindlimb, CS16/forelimb,CS17/hindlimb, CS17/forelimb).
 
-TopHat output:
-* accepted_hits.bam - A list of read alignments in SAM format. SAM is a compact short read alignment format that is increasingly being adopted. The formal specification is here.
-* junctions.bed - A UCSC BED track of junctions reported by TopHat. Each junction consists of two connected BED blocks, where each block is as long as the maximal overhang of any read spanning the junction. The score is the number of alignments spanning the junction.
-* insertions.bed and deletions.bed - UCSC BED tracks of insertions and deletions reported by TopHat.
-* Insertions.bed - chromLeft refers to the last genomic base before the insertion.
-* Deletions.bed - chromLeft refers to the first genomic base of the deletion.
+
 
 # Differential Expression Analysis
 HTSeq-count was used to quantify the occurence of a gene. It took the output from TopHat (*accepted_hits.bam*) and quantified the occurence of each gene
 
+
+# References
+Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. 2013, "QUAST: Quality assessment tool for genome assemblies", Bioinformatics, vol. 29, no. 8, pp. 1072-1075.
