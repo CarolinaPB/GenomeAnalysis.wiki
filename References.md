@@ -17,3 +17,5 @@ Anders, S., Pyl, P. T., & Huber, W. (2015). HTSeq-A python framework to work wit
 Kim, D., Pertea, G., Trapnell, C., Pimentel, H., Kelley, R., & Salzberg, S. L. (2013). TopHat2: Accurate alignment of transcriptomes in the presence of insertions, deletions and gene fusions. Genome Biology, 14(4), R36-R36. doi:10.1186/gb-2013-14-4-r36  
 
 Love, M. I., Huber, W., & Anders, S. (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biology, 15(12), 550-550. doi:10.1186/s13059-014-0550-8
+
+Cooper GM. The Cell: A Molecular Approach. 2nd edition. Sunderland (MA): Sinauer Associates; 2000. The Complexity of Eukaryotic Genomes. Available from: https://www.ncbi.nlm.nih.gov/books/NBK9846/
