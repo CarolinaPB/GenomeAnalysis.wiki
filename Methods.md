@@ -202,6 +202,12 @@ I compared the assembly done with SOAPdenovo before and after using Gapcloser, (
 
 ----
 Some of the programs showed errors when using the zipped genome file so I unzipped it and from now I'll be using the unziped version.
+For example, you can try:
+
+```sh
+tar zxvf reference.gz
+```
+
 
 ------
 
