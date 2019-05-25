@@ -2,7 +2,6 @@
 * [[Introduction]]
 * [[Project plan]]
 * [[Data]]
-* [Sample ID | tissue | development stage](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Sample-ID--%7C-tissue-%7C-development-stage)
 * [[Methods]]
   * [Quality Assessment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#quality-assessment)
   * [Trimming](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#trimming)
