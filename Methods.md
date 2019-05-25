@@ -263,7 +263,7 @@ mummerplot -x "[0,2500000]" -y "[0,3000000]" --png --layout --filter -p mummer n
 Mummerplot outputs several files, but I'm only going to use the \*.png image. In this plot, the reference sequence is on the x-axis and the query sequence (my assembly) is on the y-axis.  
 When compared assemblies agree, a line or dot is plotted. The forward matches are displayed in red, while the reverse matches are displayed in blue. According to the MUMmer manual "If the two sequences were perfectly identical, a single red line would go from the bottom left to the top right".
 
-# Transcriptome assembly
+# Transcriptome Assembly
 
 In order to study the differential expression of the genes that could be involved in the morphological divergence in bat limb development, it's important to look at the transcriptome. In this study, the transcriptome from bat forelimb and hindlimb at three sequential developmental stages (CS15, CS16 and CS17) was used.  
 Due to miscommunication between students and TA's, all RNA-seq reads except sel2_SRR1719266 were used for the transcriptome assembly.
@@ -762,7 +762,7 @@ This calculates a variance stabilizing transformation (VST) from the fitted disp
       xlab(paste0("PC1: ",percentVar[1],"% variance")) +
       ylab(paste0("PC2: ",percentVar[2],"% variance")) +
       coord_fixed()
-    ```
+```
 14. **Create a global heatmap**
     1. Create a Z-score matrix:  
     The z-score scale represents a sample of the mean-subtracted average of the regularized log-transformed read counts in each sample.
