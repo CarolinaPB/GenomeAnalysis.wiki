@@ -659,3 +659,145 @@ With these results I created a [table](https://github.com/CarolinaPB/GenomeAnaly
 After having the gene identifiers, **DESeq2** was used to look at differential expression.
 
 All the analysis performed can be found [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/diff_expression_deseq2.Rmd).
+
+The htseq-count results for each tissue/developmental stage were used in this step.
+Here I'll give an overview of the process and go through the most important commands. For more details check the [R notebook](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/diff_expression_deseq2.Rmd).
+
+1. **Load necessary packages**
+2. **Load the data and "clean" it**
+    * Join the results from the htseq-count for each tissue/developmental stage into one table
+    * Rename the genes/rows from the name given during the Maker2 pipeline to the gene identifier found during the BLAST step  
+-> The final product from this step will be **countData** - a matrix with one row per gene (in case there are repeated genes, they are shown like this "CAMKK2" and "CAMKK2.1") and one column per tissue /developmental stage combination.
+
+| ![countData](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/others/countData.png) |
+|:--:|
+| Figure 2. *Fragment of countData to show its structure* |
+
+3. **Load metadata file for DESeq2 comparison**
+--> resulting file: coldata
+4. **Create DESeq dataset**
+```R
+cts = countData
+dds <- DESeqDataSetFromMatrix(countData = cts,
+                              colData = coldata,
+                              design = ~ condition + type)
+```
+5. **Run DESeq on the dataset created on step 4**
+```R
+dds <- DESeq(dds)
+```
+6. **Extract a result table from a DESeq analysis**
+    * Base means across samples, log2 fold changes, standard errors, test statistics, p-values and adjusted p-values  
+
+    ```R
+    res <- results(dds)
+    ```
+7. **Order the results by p-value**  
+This way the genes are ordered by statistical significance.
+    ```R
+    resOrdered <- res[order(res$pvalue),]
+    ```
+8. If you want to save this results to a file:
+```R
+write.csv(as.data.frame(resOrdered), file="deseq2_results.csv")
+```
+9. **Subset the results so you only get the ones where adjusted p-value < 0.01**
+```R
+sub_res <- subset(resOrdered, padj <0.01)
+```
+10. If you want to save this results to a file:
+```R
+write.csv(as.data.frame(sub_res), file="deseq2_results_pval0.01.csv")
+```
+11. **Plot the results**
+    ```R
+    plotMA(res)
+    ```
+    PlotMA shows the log2 fold changes attributable to a given variable over the mean of normalized counts for all the samples in the DESeqDataSet.  
+    Red points have adjusted p-value < 0.1.
+
+    It is more useful visualize the MA-plot for the shrunken log2 fold changes, which removes the noise associated with log2 fold changes from low count genes.
+
+    Shrinkage of effect size (LFC estimates) is useful for visualization and ranking of genes:
+
+    `resultsNames(dds)` shows the coefficients.
+
+    I'll be looking at the comparison between hindlimb and forelimb so the coefficient I want to shrink is "type_HL_vs_FL":
+
+    ```
+    reslfcHL_FL = lfcShrink(dds, coef = "type_HL_vs_FL", type = "apeglm")
+    ```
+
+    ```
+    plotMA(reslfcHL_FL)
+    ```
+12. **Examine the read count for the gene with the smalled adjusted p-value**  
+    Find the gene with the lowest adjusted p-value:
+    ```
+    gene2=which.min(res$padj)
+    ```
+    Plot:
+    ```
+    p<- plotCounts(dds, gene2, intgroup="condition", returnData = TRUE)
+
+    ggplot(p, aes(x=condition, y=count)) +
+      geom_point(position=position_jitter(w=0.1,h=0)) +
+      scale_y_log10(breaks=c(100, 1000, 5000))+
+      ggtitle(rownames(res)[gene2])+
+      theme(plot.title = element_text(hjust = 0.5))
+    ```
+13. **PCA**
+```
+vsd = varianceStabilizingTransformation(dds)
+```
+This calculates a variance stabilizing transformation (VST) from the fitted dispersion-mean relation(s) and then transforms the count data (normalized by division by the size factors or normalization factors), yielding a matrix of values which are now approximately homoskedastic.
+
+    Plot:
+    ```
+    pcaData <- plotPCA(vsd, intgroup=c("condition", "type"), returnData=TRUE)
+    percentVar <- round(100 * attr(pcaData, "percentVar"))
+
+    ggplot(pcaData, aes(PC1, PC2, color=condition, shape=type)) +
+      geom_point(size=3) +
+      xlab(paste0("PC1: ",percentVar[1],"% variance")) +
+      ylab(paste0("PC2: ",percentVar[2],"% variance")) +
+      coord_fixed()
+    ```
+14. **Create a global heatmap**
+    1. Create a Z-score matrix:  
+    The z-score scale represents a sample of the mean-subtracted average of the regularized log-transformed read counts in each sample.
+    ```
+    zScoreMatrix <- (cts-rowMeans(cts))/(rowSds(as.matrix(cts)))[row(cts)]
+    ```
+    2. Remove NaN (what were zeros):
+    ```
+    zScoreMatrix <- na.omit(zScoreMatrix)
+    ```
+    3. Plot heatmap:
+    ```
+    pheatmap(zScoreMatrix, cluster_rows=TRUE, show_rownames=TRUE,
+         cluster_cols=FALSE, fontsize_row = 5)
+    ```
+
+15. **Create a heatmap that contains genes with adjusted p-value <0.01**
+    1. Get the name of the genes with adjusted p-value < 0.01:
+    ```
+    genes_pval <- rownames(sub_res)
+    ```
+    2. Subset the htseq-count data to only show those genes:
+    ```
+    htseq_genes_pval0.01 <- cts[is.element(rownames(cts), genes_pval),]
+    ```
+    3. Create a Z-score matrix:
+    ```
+    zScoreMatrix_pval <- (htseq_genes_pval0.01-rowMeans(htseq_genes_pval0.01))/(rowSds(as.matrix(htseq_genes_pval0.01)))[row(htseq_genes_pval0.01)]
+    ```
+    4. Remove NaN (what were zeros):
+    ```
+    zScoreMatrix_pval <- na.omit(zScoreMatrix_pval)
+    ```
+    5. Plot heatmap:
+    ```
+    pheatmap(zScoreMatrix_pval, cluster_rows=TRUE, show_rownames=TRUE,
+         cluster_cols=FALSE)
+    ```
