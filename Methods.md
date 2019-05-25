@@ -1,7 +1,7 @@
 In this section I will reffer to several scripts.  If you're using UPPMAX/Rackham it's important you load the relevant modules before running a script. If running on the command line run ```module load MODULE``` before you run the actual command. If you're running a sbatch job, add ```module load MODULE``` before the code you want to run. All the scripts I show contain the relevant modules to load. If you don't know which module to load, check the script linked in that section.
 
 ----
-The first step was checking the quality of the reads and trimming the RNA-seq reads that had not been trimmed beforehand.
+The first step was checking the quality of the DNA and RNA-seq reads and trimming the RNA-seq reads that had not been trimmed beforehand.
 
 
 # Quality Assessment
@@ -198,6 +198,12 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 
 In order to evaluate and compare both assemblies, **QUAST** and **MUMmer** were used.  
 I compared the assembly done with SOAPdenovo before and after using Gapcloser, (reffered from now as SOAPdenovo assembly and SOAPdenovo-GapCloser, respectively) and the assembly done with SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in Transcriptomic and epigenomic characterization of the developing bat wing).
+
+
+----
+Some of the programs showed errors when using the zipped genome file so I unzipped it and from now I'll be using the unziped version.
+
+------
 
 ## Quast
 
