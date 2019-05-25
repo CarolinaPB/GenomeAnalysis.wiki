@@ -311,7 +311,7 @@ TRINITY_DN66_c2_g1_i1 means Trinity cluster "TRINITY_DN66_c2", gene "g1" and iso
 The Path information stored in the header ("path=[0:0-230]") indicates the path traversed in the Trinity compacted de Bruijn graph to construct that transcript.
 
 
-# Genome annotation
+# Genome Annotation
 
 Having the *de novo* genome and transcriptome assembly, we can now do genome annotation.  
 For this, I used **Maker2**, following the pipeline described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/), with some modifications. [This file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.md) shows all the steps I took.  
