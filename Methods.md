@@ -548,3 +548,114 @@ MAKER outputs several files:
 * **theVoid.reference** is a directory that contains raw output files from all the programs MAKER runs
 
 The most relevant file and the one that will be used further on is the \**.gff* file
+
+# Differential Expression Analysis
+In order better understand bat wing development and to identify gene expression differences that could be involved in this, the transcriptome from forelimb and hindlimb at three developmental stages (CS15, CS16 and CS17) was studied.  
+The differential expression analysis was comprised of three main steps: **genome alignment** (using **TopHat**; Kim et al, 2013), **counting reads** (using **HTSeq**; Anders et al, 2015) and the actual tests for **differential expression** (using the R package **DESeq2**; Love et al, 2014)
+
+## Genome Alignment
+**TopHat** is a read-mapping algorithm designed to align reads from RNA-seq to a reference genome without relying on known splice sites in order to identify exon-exon splice junctions.
+
+I ran TopHat several times, one using all the reads (paired and unpaired) at the same time ([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/tophat.sh)) and then once for each limb/ developmental stage combination using only the pair ended reads(cs15 + forelimb, cs15 + hindlimb, cs16 + forelimb, cs16 + hindlimb, cs17 + forelimb, cs17 + hindlimb)([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/tophat_paired_devstage.sh)).
+
+In order to use TopHat, first you need to get Bowtie index files:
+
+```sh
+bowtie2-build -f reference.fa prefix
+```
+* **-f** reference files are Fasta
+
+We'll be using TopHat with paired reads, which means that the left and righ reads (\_1 and \_2) should be in comma separated lists and the order of the files should be the same in both lists. If we also want to add unpaired reads, these can be added at the end of one of the lists.
+
+Example for running TopHat with paired and unpaired reads:
+
+```sh
+tophat -o output/directory output/bowtie/ref file1_1P.fastq.gz,file2_1P.fastq.gz, file1_2P,file2_2P,file1_1U,file2_1U,file1_2U,file2_2U
+```
+
+Example for running TopHat with paired reads:
+```sh
+tophat -o output/directory output/bowtie/ref file1_1P.fastq.gz,file2.fastq.gz, file1_2P.fastq.gz,file2_2P.fastq.gz
+```
+
+TopHat outputs several files. I'll only use *accepted_hits.bam* - a list of read alignments.
+I also looked at *align_summary.txt* for a brief overview and to confirm the program had ran successfuly.
+
+## Reads Count
+
+In order to count how many reads map to a gene, **htseq-count** was used. It takes a GTF file with gene models and a SAM file.  
+I ran htseq-count for the total alignment and once for each tissue/ developmental stage combination  ([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/htseq_paired.sh))
+
+---
+If the \**.gff* has a fasta sequence appended at the end you need to remove it before passing to the next step.
+
+Since my \**.gff* file had a fasta sequence appended at the end, the first step was to remove it.  
+You can check your \**.gff* file by opening it or by searching for ">":
+```sh
+grep ">" file.gff
+```
+
+Checking my file, the fasta sequence started at line 24077, so to remove it:
+
+```sh
+head -24077 file.gff > no_fasta.gff
+```
+
+---
+
+Htseq-count example:
+```sh
+htseq-count -f bam -s no -t gene -i ID accepted_hits.bam no_fasta.gff > htseq_results.txt
+```
+* **-f** format of the input data - **BAM**
+* **-s** the data is not in a strand specific assay - **no**
+* **-t** feature type to be used - **gene** (all others will be ignored)
+* **-i** GFF attribute to be used as feature ID. Several lines with the same feature ID will be considered as parts of the same feature - **ID**
+
+Htseq-count will output a table with counts for each feature, followed by the special counters, which count reads that were not counted for any feature.
+This table will be the basis for the next step - differential expression analysis
+
+## Differential Expression Analysis
+The R package DESeq2 was used to look at differential expression.
+
+In order to identify and check if my predicted genes correspond to any already known gene, I did a **BLAST** search for each predicted gene. I used BLASTN, which searches a nucleotide database using a nucleotide query.  
+To automate this process I created several scripts:
+* [R script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/automate_gene_coordinates.R) that creates a table with bp start, end and length of a gene;
+* [python script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/one_line.py) to create a new file with the genome in only one line, instead of being in several lines;
+* [python script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/py_create_bash_BLAST.py) that creates a [bash script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/BLAST.sh) to run BLAST on each of the predicted;  
+
+> In order to make assigning a gene to a predicted gene easier, the predicted genes were ordered by name and given an ID (gene<i\>, i =[1:129])
+
+Example of a command line BLAST search:
+```sh
+cat genome_oneline.txt | awk '{print substr($0,bp_start,bp_length)}' > temp.txt
+blastn -db nt -query temp.txt -out gene<i>.out
+```
+* **genome_oneline.txt** is the genome sequence without the FASTA header and in one line;
+* **bp_start** is the bp number where the gene starts (can be found in the \**.gff* file)
+* **bp_lenght** is the length of the gene (calculated from the information frmo the \**.gff* file - calculation done in the R script)
+* **temp.txt** is an intermediate file created for each run that contains the query sequence
+* **-db** defines which database to use - **nt** = nucleotide
+* **-query** file with query sequence - **temp.txt**
+* **-out** file with output from blast
+
+The first line will create a temporary file with the gene sequence to be searched. It takes a segment from the genome sequence that starts at bp_start and with length bp_length.  
+The second line performs the BLAST search with the sequence created in the previous step and writes the output to a new file.
+
+Each blast run created a file containing its results. Each corresponds to a predicted gene and is named after its ID.   
+For example:
+
+ID| Predicted gene| Blast output file
+-|-|-
+Gene1|augustus_masked-NW_015504334.1-processed-gene-10.88|gene1.out
+
+This makes it easier to assign a gene to a predicted gene, as seen in [this table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/Genes_index.csv).
+
+To name my predicted genes I looked at each output file from BLAST and searched for the top result that was related to *Miniopterus natalensis*. If no direct matches were available, I looked at results for another bat species and if these were not available looked at the closest related species.  
+After getting the XM_* code (ex: XM_016203089.1), I searched [NCBI's gene database](https://www.ncbi.nlm.nih.gov/gene/?term=) using that code. That search brought me to a page describing the gene. From this page I took the gene identifier.  
+With these results I created a [table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/Genes_index.csv) with my gene ID, the gene name given by the gene predictors (Maker2 pipeline), the gene identifier (NCBI) and the E-value from the BLAST search (Expect value (E) is a parameter that describes the number of hits one can "expect" to see by chance when searching a database of a particular size. The lower the E-value, or the closer it is to zero, the more "significant" the match is).
+
+
+After having the gene identifiers, **DESeq2** was used to look at differential expression.
+
+All the analysis performed can be found [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/diff_expression_deseq2.Rmd).
