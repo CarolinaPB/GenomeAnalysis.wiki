@@ -265,7 +265,8 @@ When compared assemblies agree, a line or dot is plotted. The forward matches ar
 
 # Transcriptome assembly
 
-In order to study the differential expression of the genes that could be involved in the morphological divergence in bat limb development, it's important to look at the transcriptome. In this study, the transcriptome from bat forelimb and hindlimb at three sequential developental stages (CS15, CS16 and CS17) was used.
+In order to study the differential expression of the genes that could be involved in the morphological divergence in bat limb development, it's important to look at the transcriptome. In this study, the transcriptome from bat forelimb and hindlimb at three sequential developmental stages (CS15, CS16 and CS17) was used.  
+Due to miscommunication between students and TA's, all RNA-seq reads except sel2_SRR1719266 were used for the transcriptome assembly.
 
 [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) was used to assembly the transcriptome.  
 Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly, applied sequentially to process large volumes of RNA-seq reads.
