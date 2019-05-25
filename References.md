@@ -10,4 +10,10 @@ Andrews S. (2010). FastQC: a quality control tool for high throughput sequence d
 
 Fan, L., Nusbaum, C., Haas, B. J., Chen, Z., Lindblad-Toh, K., Raychowdhury, R., . . . Uppsala universitet. (2011). Full-length transcriptome assembly from RNA-seq data without a reference genome. Nature Biotechnology, 29(7), 644-652. doi:10.1038/nbt.1883  
 
-Holt, C., & Yandell, M. (2011). MAKER2: An annotation pipeline and genome-database management tool for second-generation genome projects. BMC Bioinformatics, 12(1), 491-491. doi:10.1186/1471-2105-12-491
+Holt, C., & Yandell, M. (2011). MAKER2: An annotation pipeline and genome-database management tool for second-generation genome projects. BMC Bioinformatics, 12(1), 491-491. doi:10.1186/1471-2105-12-491. 
+
+Anders, S., Pyl, P. T., & Huber, W. (2015). HTSeq-A python framework to work with high-throughput sequencing data. Bioinformatics, 31(2), 166-169. doi:10.1093/bioinformatics/btu638  
+
+Kim, D., Pertea, G., Trapnell, C., Pimentel, H., Kelley, R., & Salzberg, S. L. (2013). TopHat2: Accurate alignment of transcriptomes in the presence of insertions, deletions and gene fusions. Genome Biology, 14(4), R36-R36. doi:10.1186/gb-2013-14-4-r36  
+
+Love, M. I., Huber, W., & Anders, S. (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biology, 15(12), 550-550. doi:10.1186/s13059-014-0550-8
