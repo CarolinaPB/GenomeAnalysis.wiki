@@ -38,3 +38,5 @@ https://ghr.nlm.nih.gov/gene/TBX5
 Cooper, L. N., Cretekos, C. J., & Sears, K. E. (2012). The evolution and development of mammalian flight. Wiley Interdisciplinary Reviews: Developmental Biology, 1(5), 773-779. doi:10.1002/wdev.50
 
 Hockman, D., Mason, M. K., Jacobs, D. S., & Illing, N. (2009). The role of early development in mammalian limb diversification: A descriptive comparison of early limb development between the natal long-fingered bat (miniopterus natalensis) and the mouse (mus musculus). Developmental Dynamics, 238(4), 965-979. doi:10.1002/dvdy.21896
+
+Lallemand, Y., Bensoussan, V., Cloment, C. S., & Robert, B. (2009). Msx genes are important apoptosis effectors downstream of the Shh/Gli3 pathway in the limb. Developmental Biology, 331(2), 189-198. doi:10.1016/j.ydbio.2009.04.038
