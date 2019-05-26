@@ -149,7 +149,7 @@ Figure 7 shows a fairly straight line and fewer dots than Figure 6.
 ----
 Looking at the results from QUAST and MUMmer, it seems like SPAdes produced a better alignment, which is corroborated by the results from Gurevich et al. (2013).
 
-
+# Annotation
 Because of time constraints, the annotation was done on the reference genome.
 
 
@@ -163,6 +163,8 @@ Another factor that makes eukaryotic genomes more complex is alternative splicin
 Eukaryotic genomes are also known for being in large part made of highly repeated non-coding DNA sequences. These repeated sequences create ambiguities in an alignment and in an assembly, which can produce biases and errors when intterpreting the results (Treangen and Salzberg, 2012).  
 In *de novo* assemblies, repeats longer than the read length create gaps. Since the read lengths are short the assemblies are very fragmented.   
 Both SPAdes and SOAPdenovo are de Bruijn graph assemblers. The assemblers produce graphs in order to reconstruct the genome.  The repeats will create branches in these graphs and the assemblers will have to "guess" which one is correct (Treangen and Salzberg, 2012).  Since the assembler can't distinguish repeats, these can be easily misasembled.  Tandem repeats are also a common problem in assemblies.
+
+# Differential Expression Analysis
 
 **TopHat** was used to align the RNA-seq reads to the genome assembly.  
 This alignment gave the following results:
@@ -244,4 +246,19 @@ Figure 11 shows that the TBX5 gene has a higher than average expression in forel
 It's also possible to see a clear separation between genes expressed in forelimbs and hindlimbs. The **CUX2** gene is strongly expressed in hindlimbs during the first developmental stages and underexpressed in CS17. It's also underexpressed in forelimbs at all developmental stages.  
 **PPP1CC** is slightly overexpressed during the first two developmental stages in both tissues and underexpressed during the last developmental stage.   
 **UGGT1**'s expression seems to increase in the forelimb across stages. This could be to assure protein folding is being done properly.   
-**LOC107529627**'s expression seems to slightly increase in the forelimb across developmental stage. It could have a role in bat limb development, but it hasn't been characterized yet.
+**LOC107529627**'s expression seems to slightly increase in the forelimb across developmental stage. It could have a role in bat limb development, but it hasn't been characterized yet.  
+I hoped to find higly expressed genes related to apoptosis in hindlimbs (to give origin to separate fingers) and to apoptosis inhibition in forelimbs (originating the wings).   
+
+The results obtained during my analysis don't show information regarding apoptosis, but this would be something I would like to look into if I had more time.  *Msx1* and *Msx2*, for example, have been shown to be involved in apoptotic activity during interdigit tissue regression (Lallemand et al., 2009). These genes were not among the ones I found during genome annotation.
+
+Overall, there are several factors acting suring bat wing development. Bat wings didn't develop because of one gene, but due to the action of several genes and several different processes.
+
+
+----
+
+Looking back, there are several things I would have liked to do differently.
+For example, the manual annotation was not as time efficient as it was using EggNOG. I would like to test and see which annotation is more accurate and to look at and compare the different annotations that both processes made.  
+I would also need to redo the SPAdes assembly, since I used wrong parameters and I would like to be sure I did it correctly.  
+I should also have reffered to the reference paper more often during the analysis, since it contains important information.
+If I had more time I would have liked to do some of the "extra" analysis, like mapping of ChIP-seq reads, analyses of long non-coding RNAs and delving more into the differential expression analysis, since it's something I found very interesting.
+Another idea would be to try the different softwares with different parameters.
