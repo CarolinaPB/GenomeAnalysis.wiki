@@ -22,3 +22,12 @@ Cooper GM. The Cell: A Molecular Approach. 2nd edition. Sunderland (MA): Sinauer
 
 
 Treangen, T. J., & Salzberg, S. L. (2012). Repetitive DNA and next-generation sequencing: Computational challenges and solutions. Nature Reviews Genetics, 13(1), 36-46. doi:10.1038/nrg3117
+
+
+Fast genome-wide functional annotation through orthology assignment by eggNOG-mapper. 
+Jaime Huerta-Cepas, Kristoffer Forslund, Luis Pedro Coelho, Damian Szklarczyk, Lars Juhl Jensen, Christian von Mering and Peer Bork.
+Mol Biol Evol (2017).doi: 10.1093/molbev/msx148
+
+eggNOG 4.5: a hierarchical orthology framework with improved functional annotations for eukaryotic, prokaryotic and viral sequences. 
+Jaime Huerta-Cepas, Damian Szklarczyk, Kristoffer Forslund, Helen Cook, Davide Heller, Mathias C. Walter, Thomas Rattei, Daniel R. Mende, Shinichi Sunagawa, Michael Kuhn, Lars Juhl Jensen, Christian von Mering, and Peer Bork. 
+Nucl. Acids Res. (04 January 2016) 44 (D1): D286-D293. doi: 10.1093/nar/gkv1248
