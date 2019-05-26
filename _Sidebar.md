@@ -1,6 +1,5 @@
 * [[Home]]
 * [[Introduction]]
-* [[Project plan]]
 * [[Data]]
 * [[Methods]]
   * [Quality Assessment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#quality-assessment)
@@ -29,5 +28,6 @@
   * [Differential Expression Analysis](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#differential-expression-analysis)
 
 * [[Scripts]]
+* [[Project plan]]
 * [[Daily log]]
 * [[References]]
