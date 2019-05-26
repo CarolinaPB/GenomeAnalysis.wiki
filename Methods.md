@@ -17,7 +17,7 @@ FastQC gives a report with several metrics. In the [Results and Discussion](http
 
 # Trimming
 
-The tool used for trimming the reads was Trimmomatic (Bolger et al, 2014). I ran a sbatch [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/rna_trimmomatic.sh).  
+The tool used for trimming the reads was Trimmomatic (Bolger et al., 2014). I ran a sbatch [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/rna_trimmomatic.sh).  
 This is what the command to run Trimmomatic looks like:
 ```sh
 Trimmomatic PE -phred33 forward.fastq.gz reverse.fastq.gz trim_forward_P.fastq.gz trim_forward_U.fastq.gz trim_reverse_P.fastq.gz trim_reverse_U.fastq.gz \
@@ -41,7 +41,7 @@ There are several parameters specified:
 
 # DNA Assembly
 
-In order to get the best assembly possible/ test different assemblers, two _de novo_ assemblies were done. One using [SOAPdenovo](https://github.com/aquaskyline/SOAPdenovo2)(Luo et al, 2012) and the second using SPAdes (Nurk et al, 2013).  
+In order to get the best assembly possible/ test different assemblers, two _de novo_ assemblies were done. One using [SOAPdenovo](https://github.com/aquaskyline/SOAPdenovo2)(Luo et al., 2012) and the second using SPAdes (Nurk et al., 2013).  
 
 **SOAPdenovo** is a novel short-read assembly method that can build a _de novo_ draft assembly for human-sized genomes. The program is specially designed to assemble Illumina GA short reads.  
 **SPAdes** is a new assembler for both single-cell and standard (multicell) assembly.
@@ -197,7 +197,7 @@ The k-mer coverage is always lower than the read (per-base) coverage.
 # Assembly Evaluation
 
 In order to evaluate and compare both assemblies, **QUAST** and **MUMmer** were used.  
-I compared the assembly done with SOAPdenovo before and after using Gapcloser, (reffered from now as SOAPdenovo assembly and SOAPdenovo-GapCloser, respectively) and the assembly done with SPAdes with the reference genome (assembly obtained by Eckalbar et al (2016) in Transcriptomic and epigenomic characterization of the developing bat wing).
+I compared the assembly done with SOAPdenovo before and after using Gapcloser, (reffered from now as SOAPdenovo assembly and SOAPdenovo-GapCloser, respectively) and the assembly done with SPAdes with the reference genome (assembly obtained by Eckalbar et al. (2016) in Transcriptomic and epigenomic characterization of the developing bat wing).
 
 
 ----
@@ -551,7 +551,7 @@ The most relevant file and the one that will be used further on is the \**.gff* 
 
 # Differential Expression Analysis
 In order better understand bat wing development and to identify gene expression differences that could be involved in this, the transcriptome from forelimb and hindlimb at three developmental stages (CS15, CS16 and CS17) was studied.  
-The differential expression analysis was comprised of three main steps: **genome alignment** (using **TopHat**; Kim et al, 2013), **counting reads** (using **HTSeq**; Anders et al, 2015) and the actual tests for **differential expression** (using the R package **DESeq2**; Love et al, 2014)
+The differential expression analysis was comprised of three main steps: **genome alignment** (using **TopHat**; Kim et al., 2013), **counting reads** (using **HTSeq**; Anders et al., 2015) and the actual tests for **differential expression** (using the R package **DESeq2**; Love et al., 2014)
 
 ## Genome Alignment
 **TopHat** is a read-mapping algorithm designed to align reads from RNA-seq to a reference genome without relying on known splice sites in order to identify exon-exon splice junctions.
