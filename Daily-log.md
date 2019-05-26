@@ -114,3 +114,10 @@ Biological interpretation
 
 ### 24/05/2019
 Working on wiki
+
+### 25/05/2019
+Working on wiki
+
+### 26/05/2019
+Working on wiki.  
+Annotation with EggNOG.
