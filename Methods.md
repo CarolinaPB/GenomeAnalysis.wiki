@@ -748,10 +748,11 @@ write.csv(as.data.frame(sub_res), file="deseq2_results_pval0.01.csv")
       theme(plot.title = element_text(hjust = 0.5))
     ```
 13. **PCA**
-```
-vsd = varianceStabilizingTransformation(dds)
-```
-This calculates a variance stabilizing transformation (VST) from the fitted dispersion-mean relation(s) and then transforms the count data (normalized by division by the size factors or normalization factors), yielding a matrix of values which are now approximately homoskedastic.
+    ```
+    vsd = varianceStabilizingTransformation(dds)
+    ```
+
+    This calculates a variance stabilizing transformation (VST) from the fitted dispersion-mean relation(s) and then transforms the count data (normalized by division by the size factors or normalization factors), yielding a matrix of values which are now approximately homoskedastic.
 
     Plot:
     ```
@@ -763,7 +764,7 @@ This calculates a variance stabilizing transformation (VST) from the fitted disp
       xlab(paste0("PC1: ",percentVar[1],"% variance")) +
       ylab(paste0("PC2: ",percentVar[2],"% variance")) +
       coord_fixed()
-```
+    ```
 14. **Create a global heatmap**
     1. Create a Z-score matrix:  
     The z-score scale represents a sample of the mean-subtracted average of the regularized log-transformed read counts in each sample.
