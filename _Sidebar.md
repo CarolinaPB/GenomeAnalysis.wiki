@@ -25,4 +25,3 @@
 * [[Scripts]]
 * [[Daily log]]
 * [[References]]
-* [[Necessary steps]]
