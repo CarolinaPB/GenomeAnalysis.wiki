@@ -21,7 +21,13 @@
 
 
 * [[Results and Discussion]]
- 
+  * [*De novo* Genome Assembly](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#de-novo-genome-assembly)
+  * [Initial Quality Assessment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#initial-quality-assessment)
+    * [FastQC](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#looking-at-the-results-from-fastqc)
+  * [Assembly Evaluation](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#assembly-evaluation)
+  * [Annotation](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#annotation)
+  * [Differential Expression Analysis](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#differential-expression-analysis)
+
 * [[Scripts]]
 * [[Daily log]]
 * [[References]]
