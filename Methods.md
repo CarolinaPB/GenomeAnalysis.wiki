@@ -12,7 +12,7 @@ I only specified the file and the output directory:
 ```sh
 fastqc filename.fastq.gz -o output/directory
 ```
-FastQC gives a report with several metrics. In the [Results and Discussion](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion) I will go through per base sequence quality, per base sequence content, per sequence GC content, per base N content, sequence duplication levels, overrepresented sequences, adapter content and Kmer content and give a brief explanation on what they mean.
+FastQC gives a report with several metrics. In the [Results and Discussion](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion) I will go through per base sequence quality, per base sequence content, per base N content, overrepresented sequences, adapter content and Kmer content and give a brief explanation on what they mean.
 
 
 # Trimming
@@ -652,7 +652,7 @@ Gene1|augustus_masked-NW_015504334.1-processed-gene-10.88|gene1.out
 This makes it easier to assign a gene to a predicted gene, as seen in [this table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/Genes_index.csv).
 
 To name my predicted genes I looked at each output file from BLAST and searched for the top result that was related to *Miniopterus natalensis*. If no direct matches were available, I looked at results for another bat species and if these were not available looked at the closest related species.  
-After getting the XM_* code (ex: XM_016203089.1), I searched [NCBI's gene database](https://www.ncbi.nlm.nih.gov/gene/?term=) using that code. That search brought me to a page describing the gene. From this page I took the gene identifier.  
+After getting the XM_* code (ex: XM_016203089.1, corresponds to the mRNA - model transcripts/proteins)), I searched [NCBI's gene database](https://www.ncbi.nlm.nih.gov/gene/?term=) using that code. That search brought me to a page describing the gene. From this page I took the gene identifier.  
 With these results I created a [table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/Genes_index.csv) with my gene ID, the gene name given by the gene predictors (Maker2 pipeline), the gene identifier (NCBI) and the E-value from the BLAST search (Expect value (E) is a parameter that describes the number of hits one can "expect" to see by chance when searching a database of a particular size. The lower the E-value, or the closer it is to zero, the more "significant" the match is).
 
 
@@ -673,8 +673,9 @@ Here I'll give an overview of the process and go through the most important comm
 |:--:|
 | Figure 2. *Fragment of countData to show its structure* |
 
-3. **Load metadata file for DESeq2 comparison**
---> resulting file: coldata
+3. **Load metadata file for DESeq2 comparison**  
+[Example file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/metadata_FL_HL.csv)  
+--> resulting table: coldata
 4. **Create DESeq dataset**
 ```R
 cts = countData
