@@ -249,7 +249,7 @@ I hoped to find higly expressed genes related to apoptosis in hindlimbs (to give
 
 The results obtained during my analysis don't show information regarding apoptosis, but this would be something I would like to look into if I had more time.  *Msx1* and *Msx2*, for example, have been shown to be involved in apoptotic activity during interdigit tissue regression (Lallemand et al., 2009). These genes were not among the ones I found during genome annotation.
 
-Overall, there are several factors acting suring bat wing development. Bat wings didn't develop because of one gene, but due to the action of several genes and several different processes.
+Overall, there are several factors acting during bat wing development. Bat wings didn't develop because of one gene, but due to the action of several genes and several different processes.
 
 
 ----
