@@ -1,6 +1,6 @@
 Week|Done|Step|Software|Predicted run time|N cores|Status
 ----|----|-------|----|----|-----|-
-W14|-|Poject planning|-|-|-|In progress
+W14|-|Poject planning|-|-|-|Complete
 W14|W14|Trimming DNA|Trimmomatic|1-10min/ file|2|Provided
 W14|W14|Trimming RNA|Trimmomatic|1-10min|2|Provided
 W14|W14|Trimming RNA|Trimmomatic|1-10min|2|Complete
@@ -18,9 +18,9 @@ W15|W18|Assembly evaluation|nucmer + MUMerplot|< 5min|1|Complete
 W15|-|Assembly evaluation|BCFtools|~1h|1|-
 W16|W17|Transcriptome assembly|Trinity|1.5h|2|Complete
 W17|W20|Annotation|Maker2|1st round:3.5h, following rounds:30-60min|4|Complete
-W18|W23|Annotation|BLAST|-|-|Complete
-W18|W20|Mapping (GWS)|TopHat|4h|2|-
+W18|W21|Annotation|BLAST|-|-|Complete
+W18|W20|Mapping (GWS)|TopHat|4h|2|Complete
 W18|-|Mapping (ChIP-seq)|BWA|~2 min|2|-
-W18|W22|Mapping|TopHat|5-30min|2|Complete
-W18|W22|Read count|HTSeq|< 5min|1|Complete
-W19|W23|Tests for differential expression|DESeq2 (R)|-|-|Complete
+W18|W20|Mapping|TopHat|5-30min|2|Complete
+W18|W21|Read count|HTSeq|< 5min|1|Complete
+W19|W21|Tests for differential expression|DESeq2 (R)|-|-|Complete
