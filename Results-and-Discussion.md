@@ -216,9 +216,7 @@ The scatter plot in Figure 8 shows that the majority of the genes has an average
 
 The log2 fold change tells us how much the gene's expression seems to have changed due to each condition.
 For a particulara gene, a log2 fold change of -5 for the condition hindlimb vs forelimb means that that gene's expression is increased by a multiplicative factor of 2^(-5) ~ 0.031 compared with forelimb. A log2 fold change of -10 means that hindlimb induces a multiplicative change in observed gene expression level of 2^(-10) ~ 0.00099 compared with forelimb. The genes with log2 fold change closer to -10 are TBX5, TBX5.3 and LOC107529627.
-The standard error estimate for the log2 fold change estimate can be found in  the
-
-This estimate has an uncertainty associated with it, which is available in the column lfcSE in the [this](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/reslfcHL_FL.csv) file.
+The standard error estimate for the log2 fold change estimate can be found in  the [log2 fold change (forelimb vs hindlimb) results file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/reslfcHL_FL.csv).
 
 | ![PCA](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/Plots_to_use/PCA.png) |
 |:--:|
