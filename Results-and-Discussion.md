@@ -69,7 +69,7 @@ For the sake of learning and comparing assemblers, I won't discard these results
 #### SOAPdenovo Statistics summary:
 
 | Num |Size w/ gaps| Size w/o gaps | Mean size | Avg length of gap |
---|--|--|--|--|--|
+--|--|--|--|--|
 Scaffolds| 104456 | 28345253| 23980503| 271| 41
 Contigs| 118342 | 24658637| 24658637 | 208| NA
 
