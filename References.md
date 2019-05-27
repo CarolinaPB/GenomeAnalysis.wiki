@@ -2,7 +2,8 @@
 * Andrews S. (2010). FastQC: a quality control tool for high throughput sequence data. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc  
 * Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170.   
 * Cooper GM. The Cell: A Molecular Approach. 2nd edition. Sunderland (MA): Sinauer Associates; 2000. The Complexity of Eukaryotic Genomes. Available from: https://www.ncbi.nlm.nih.gov/books/NBK9846/
-* Cooper, L. N., Cretekos, C. J., & Sears, K. E. (2012). The evolution and development of mammalian flight. Wiley Interdisciplinary Reviews: Developmental Biology, 1(5), 773-779. doi:10.1002/wdev.50
+* Cooper, L. N., Cretekos, C. J., & Sears, K. E. (2012). The evolution and development of mammalian flight. Wiley Interdisciplinary Reviews: Developmental Biology, 1(5), 773-779. doi:10.1002/wdev.50  
+* Eckalbar, W. L., Schlebusch, S. A., Mason, M. K., Gill, Z., Parker, A. V., Booker, B. M., . . . Ahituv, N. (2016). Transcriptomic and epigenomic characterization of the developing bat wing. Nature Genetics, 48(5), 528-536. doi:10.1038/ng.3537
 * eggNOG 4.5: a hierarchical orthology framework with improved functional annotations for eukaryotic, prokaryotic and viral sequences. 
 * Fan, L., Nusbaum, C., Haas, B. J., Chen, Z., Lindblad-Toh, K., Raychowdhury, R., . . . Uppsala universitet. (2011). Full-length transcriptome assembly from RNA-seq data without a reference genome. Nature Biotechnology, 29(7), 644-652. doi:10.1038/nbt.1883  
 * Fast genome-wide functional annotation through orthology assignment by eggNOG-mapper. 
