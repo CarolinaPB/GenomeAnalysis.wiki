@@ -207,7 +207,7 @@ We can then plot the log2 fold changes (on the y-axis) versus the mean of normal
 
 | ![LFC plot](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/Plots_to_use/Log2foldchange_shrinked.png) |
 |:--:|
-| Figure 8. *Scatter plot of the log2 fold changes (y-axis) versus the mean of normalized counts (x-axis). Red points have adjusted p-value less than 0.1.* |
+| Figure 8. *Scatter plot of the log2 fold changes (y-axis) versus the mean of normalized counts (x-axis) for the condition forelimb-hindlimb. Red points have adjusted p-value less than 0.1.* |
 
 Comparing Figure 8 with the [scatterplot](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/Plots_to_use/Log2foldchange.png) where shrinking was not applied, it's possible to notice that a lot of noise has disappeared.  
 There are 25 genes with adjusted p-value less that 0.1. Of these, 8 genes have adjusted p-value under 0.01.
