@@ -11,7 +11,7 @@ The first step was checking the quality of the DNA and RNA-seq reads and trimmin
 
 # Quality Assessment
 In order to look at the quality of the reads, FastQC (Andrews S., 2010) was used. It gives a quick and simple way to check the read quality.  
-The scripts used can be found here: [dna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc.sh) and [rna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/fastqc_rna.sh).  
+The scripts used can be found here: [dna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/1_FastQC/fastqc.sh) and [rna](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/1_FastQC/fastqc_rna.sh).  
 I only specified the file and the output directory:
 
 ```sh
@@ -22,7 +22,7 @@ FastQC gives a report with several metrics. In the [Results and Discussion](http
 
 # Trimming
 
-The tool used for trimming the reads was Trimmomatic (Bolger et al., 2014). I ran a sbatch [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/rna_trimmomatic.sh).  
+The tool used for trimming the reads was Trimmomatic (Bolger et al., 2014). I ran a sbatch [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/1_Trimmomatic/rna_trimmomatic.sh).  
 This is what the command to run Trimmomatic looks like:
 ```sh
 Trimmomatic PE -phred33 forward.fastq.gz reverse.fastq.gz trim_forward_P.fastq.gz trim_forward_U.fastq.gz trim_reverse_P.fastq.gz trim_reverse_U.fastq.gz \
@@ -52,10 +52,10 @@ In order to get the best assembly possible/ test different assemblers, two _de n
 **SPAdes** is a new assembler for both single-cell and standard (multicell) assembly.
 
 ## SOAPdenovo
-In order to run **SOAPdenovo** I used this [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_bash.sh) and this [configuration file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_config.txt).  
+In order to run **SOAPdenovo** I used this [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/2_SOAPdenovo/soapdenovo_assembly.sh) and this [configuration file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/2_SOAPdenovo/soapdenovo_assembly_config.txt).  
 The first step is to prepare the configuration file. This has a global information section, which only contains the max_rd_len (any read longer than the specified here will be cut to this length) and several "blocks", one for each library.
 
-Example configuration file (part of my [configuration file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_config.txt)):
+Example configuration file (part of my [configuration file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/2_SOAPdenovo/soapdenovo_assembly_config.txt)):
 
 ```
 max_rd_len=100
@@ -96,7 +96,7 @@ Each library block starts with the tag [LIB] and includes several parameters:
 * **q1** and **q2**: paired reads in two fastq sequence files;
 * **q**: fastq for single reads;
 
-[Configuration file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_config.txt) parameters explanation:
+[Configuration file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/2_SOAPdenovo/soapdenovo_assembly_config.txt) parameters explanation:
 
 Read| Library size (bp)| reverse_seq | asm_flags| rank | pair_num_cutoff | map_len|
 --|--|--|--|--|--|--
@@ -121,7 +121,7 @@ SRR5819796|9000| 1 | 2 | 1 | 5 | 32|
 * **pair_num_cutoff**: 3 for the paired-end reads, 5 for the mate-pair reads
 * **map_len**: 32 the minimum alignment length for a read and a contig. Used the minimum that can be used for both pair ended and mate-pair reads
 
-After creating the configuration file, I ran this [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/soapdenovo_assembly_bash.sh) to run SOAPdenovo.
+After creating the configuration file, I ran this [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/2_SOAPdenovo/soapdenovo_assembly.sh) to run SOAPdenovo.
 ```sh
 SOAPdenovo-127mer all -s config.txt -K 49 -R -o out
 ```
@@ -135,7 +135,7 @@ SOAPdenovo outputs several files, but the most relevant ones are:
 * **\*.scafStatistics**: statistics information of final scaffold and contig
 
 ### GapCloser
-**GapCloser** was used to try to improve the assembly made with SOAPdenovo by filling gaps. This [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/gapcloser.sh) was used to run GapCloser.
+**GapCloser** was used to try to improve the assembly made with SOAPdenovo by filling gaps. This [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/2_SOAPdenovo/gapcloser.sh) was used to run GapCloser.
 
 ```sh
 GapCloser -b config.txt -a out.scafSeq -o gapcloser.fasta
@@ -151,7 +151,7 @@ Output of GapCloser:
 ## SPAdes
 
 SPAdes takes as input paired-end reads, mate-pairs and single (unpaired) reads in FASTA or FASTQ format.
-This [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/spades_assembly.sh) was used to run SPAdes.
+This [script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/2_SPAdes/spades_assembly.sh) was used to run SPAdes.
 
 ```sh
 spades.py\
@@ -239,7 +239,7 @@ Genome
 
 ## MUMmer
 **MUMmer** is a system for rapidly aligning entire genomes, whether in complete or draft form. **NUCmer** is used for the alignment of multiple closely related nucleotide sequences.   
-In order to compare the different assemblies, I used NUCmer and mummerplot, you can find the commands [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/mummer.sh).
+In order to compare the different assemblies, I used NUCmer and mummerplot, you can find the commands [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/4_Assembly_Evaluation/mummer.sh).
 
 To run NUCmer:
 ```sh
@@ -275,7 +275,7 @@ Due to miscommunication between students and TA's, all RNA-seq reads except sel2
 
 [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki) was used to assembly the transcriptome.  
 Trinity combines three independent software modules: Inchworm, Chrysalis, and Butterfly, applied sequentially to process large volumes of RNA-seq reads.
-I ran Trinity two times, one for [unpaired reads](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/trinity_sbatch_single.sh) and one for [pair ended reads](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/trinity_sbatch.sh).
+I ran Trinity two times, one for [unpaired reads](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/3_Trinity/trinity_sbatch_single.sh) and one for [pair ended reads](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/3_Trinity/trinity_sbatch.sh).
 
 Unpaired:
 
@@ -319,7 +319,7 @@ The Path information stored in the header ("path=[0:0-230]") indicates the path 
 # Genome Annotation
 
 Having the *de novo* genome and transcriptome assembly, we can now do genome annotation.  
-For this, I used **Maker2**, following the pipeline described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/), with some modifications. [This file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.md) shows all the steps I took.  
+For this, I used **Maker2**, following the pipeline described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/), with some modifications. [This file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/5_Annotation/maker2_commands.md) shows all the steps I took.  
 Maker identifies repeats, aligns ESTs and proteins to a genome, produces ab-initio gene predictions and automatically synthesizes this data into gene annotations having evidence-based quality values. It is also easily trainable, since the outputs of the first runs can be used to automatically retrain the gene prediction algorithm.
 Maker can use several gene predictors, I used SNAP and AUGUSTUS.
 The genome I use from now is the subset of the reference genome the students were given.
@@ -561,7 +561,7 @@ The differential expression analysis was comprised of three main steps: **genome
 ## Genome Alignment
 **TopHat** is a read-mapping algorithm designed to align reads from RNA-seq to a reference genome without relying on known splice sites in order to identify exon-exon splice junctions.
 
-I ran TopHat several times, one using all the reads (paired and unpaired) at the same time ([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/tophat.sh)) and then once for each limb/ developmental stage combination using only the pair ended reads(cs15 + forelimb, cs15 + hindlimb, cs16 + forelimb, cs16 + hindlimb, cs17 + forelimb, cs17 + hindlimb)([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/tophat_paired_devstage.sh)).
+I ran TopHat several times, one using all the reads (paired and unpaired) at the same time ([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/6_Differential_Expression/tophat.sh)) and then once for each limb/ developmental stage combination using only the pair ended reads(cs15 + forelimb, cs15 + hindlimb, cs16 + forelimb, cs16 + hindlimb, cs17 + forelimb, cs17 + hindlimb)([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/6_Differential_Expression/tophat_paired_devstage.sh)).
 
 In order to use TopHat, first you need to get Bowtie index files:
 
@@ -589,7 +589,7 @@ I also looked at *align_summary.txt* for a brief overview and to confirm the pro
 ## Reads Count
 
 In order to count how many reads map to a gene, **htseq-count** was used. It takes a GTF file with gene models and a SAM file.  
-I ran htseq-count for the total alignment and once for each tissue/ developmental stage combination  ([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/htseq_paired.sh))
+I ran htseq-count for the total alignment and once for each tissue/ developmental stage combination  ([script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/6_Differential_Expression/htseq_paired.sh))
 
 ---
 If the \**.gff* has a fasta sequence appended at the end you need to remove it before passing to the next step.
@@ -625,9 +625,9 @@ The R package DESeq2 was used to look at differential expression.
 
 In order to identify and check if my predicted genes correspond to any already known gene, I did a **BLAST** search for each predicted gene. I used BLASTN, which searches a nucleotide database using a nucleotide query.  
 To automate this process I created several scripts:
-* [R script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/automate_gene_coordinates.R) that creates a table with bp start, end and length of a gene;
-* [python script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/one_line.py) to create a new file with the genome in only one line, instead of being in several lines;
-* [python script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/py_create_bash_BLAST.py) that creates a [bash script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/BLAST.sh) to run BLAST on each of the predicted;  
+* [R script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/5_Annotation/automate_gene_coordinates.R) that creates a table with bp start, end and length of a gene;
+* [python script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/5_Annotation/one_line.py) to create a new file with the genome in only one line, instead of being in several lines;
+* [python script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/5_Annotation/py_create_bash_blast.py) that creates a [bash script](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/5_Annotation/blast.sh) to run BLAST on each of the predicted;  
 
 > In order to make assigning a gene to a predicted gene easier, the predicted genes were ordered by name and given an ID (gene<i\>, i =[1:129])
 
@@ -654,19 +654,19 @@ ID| Predicted gene| Blast output file
 -|-|-
 Gene1|augustus_masked-NW_015504334.1-processed-gene-10.88|gene1.out
 
-This makes it easier to assign a gene to a predicted gene, as seen in [this table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/Genes_index.csv).
+This makes it easier to assign a gene to a predicted gene, as seen in [this table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/6_Differential_Expression/Genes_index.csv).
 
 To name my predicted genes I looked at each output file from BLAST and searched for the top result that was related to *Miniopterus natalensis*. If no direct matches were available, I looked at results for another bat species and if these were not available looked at the closest related species.  
 After getting the XM_* code (ex: XM_016203089.1, corresponds to the mRNA - model transcripts/proteins)), I searched [NCBI's gene database](https://www.ncbi.nlm.nih.gov/gene/?term=) using that code. That search brought me to a page describing the gene. From this page I took the gene identifier.  
-With these results I created a [table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/Genes_index.csv) with my gene ID, the gene name given by the gene predictors (Maker2 pipeline), the gene identifier (NCBI) and the E-value from the BLAST search (Expect value (E) is a parameter that describes the number of hits one can "expect" to see by chance when searching a database of a particular size. The lower the E-value, or the closer it is to zero, the more "significant" the match is).
+With these results I created a [table](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/6_Differential_Expression/Genes_index.csv) with my gene ID, the gene name given by the gene predictors (Maker2 pipeline), the gene identifier (NCBI) and the E-value from the BLAST search (Expect value (E) is a parameter that describes the number of hits one can "expect" to see by chance when searching a database of a particular size. The lower the E-value, or the closer it is to zero, the more "significant" the match is).
 
 
 After having the gene identifiers, **DESeq2** was used to look at differential expression.
 
-All the analysis performed can be found [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/diff_expression_deseq2.Rmd).
+All the analysis performed can be found [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/6_Differential_Expression/diff_expression_deseq2.Rmd).
 
 The htseq-count results for each tissue/developmental stage were used in this step.
-Here I'll give an overview of the process and go through the most important commands. For more details check the [R notebook](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/diff_expression_deseq2.Rmd).
+Here I'll give an overview of the process and go through the most important commands. For more details check the [R notebook](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/6_Differential_Expression/diff_expression_deseq2.Rmd).
 
 1. **Load necessary packages**
 2. **Load the data and "clean" it**
