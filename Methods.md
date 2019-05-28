@@ -682,16 +682,16 @@ Here I'll give an overview of the process and go through the most important comm
 [Example file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/metadata_FL_HL.csv)  
 --> resulting table: coldata
 4. **Create DESeq dataset**
-```R
-cts = countData
-dds <- DESeqDataSetFromMatrix(countData = cts,
+    ```R
+    cts = countData
+    dds <- DESeqDataSetFromMatrix(countData = cts,
                               colData = coldata,
                               design = ~ condition + type)
-```
+    ```
 5. **Run DESeq on the dataset created on step 4**
-```R
-dds <- DESeq(dds)
-```
+    ```R
+    dds <- DESeq(dds)
+    ```
 6. **Extract a result table from a DESeq analysis**
     * Base means across samples, log2 fold changes, standard errors, test statistics, p-values and adjusted p-values  
 
@@ -704,17 +704,17 @@ This way the genes are ordered by statistical significance.
     resOrdered <- res[order(res$pvalue),]
     ```
 8. If you want to save this results to a file:
-```R
-write.csv(as.data.frame(resOrdered), file="deseq2_results.csv")
-```
+    ```R
+    write.csv(as.data.frame(resOrdered), file="deseq2_results.csv")
+    ```
 9. **Subset the results so you only get the ones where adjusted p-value < 0.01**
-```R
-sub_res <- subset(resOrdered, padj <0.01)
-```
+    ```R
+    sub_res <- subset(resOrdered, padj <0.01)
+    ```
 10. If you want to save this results to a file:
-```R
-write.csv(as.data.frame(sub_res), file="deseq2_results_pval0.01.csv")
-```
+    ```R
+    write.csv(as.data.frame(sub_res), file="deseq2_results_pval0.01.csv")
+    ```
 11. **Plot the results**
     ```R
     plotMA(res)
