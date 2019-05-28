@@ -121,3 +121,7 @@ Working on wiki
 ### 26/05/2019
 Working on wiki.  
 Annotation with EggNOG.
+
+### 27/05/2019
+Working on wiki.  
+Preparing presentation.
