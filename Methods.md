@@ -1,6 +1,11 @@
 In this section I will reffer to several scripts.  If you're using UPPMAX/Rackham it's important you load the relevant modules before running a script. If running on the command line run ```module load MODULE``` before you run the actual command. If you're running a sbatch job, add ```module load MODULE``` before the code you want to run. All the scripts I show contain the relevant modules to load. If you don't know which module to load, check the script linked in that section.
 
 ----
+
+| ![workflow](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/others/updated_workflow.png) |
+|:--:|
+|*Project workflow* |
+
 The first step was checking the quality of the DNA and RNA-seq reads and trimming the RNA-seq reads that had not been trimmed beforehand.
 
 
