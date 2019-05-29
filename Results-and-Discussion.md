@@ -69,7 +69,7 @@ For the sake of learning and comparing assemblers, I won't discard these results
 #### SOAPdenovo Statistics summary:
 
 | Num |Size w/ gaps| Size w/o gaps | Mean size | Avg length of gap |
---|--|--|--|--|
+--|--|--|--|--|--|
 Scaffolds| 104456 | 28345253| 23980503| 271| 41
 Contigs| 118342 | 24658637| 24658637 | 208| NA
 
@@ -153,7 +153,7 @@ Looking at the results from QUAST and MUMmer, it seems like SPAdes produced a be
 Because of time constraints, the annotation was done on the reference genome.
 
 
-Annotation was done following the **Maker2** pipeline (described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/) with some modifications that solve some issues I had and that make the pipeline work with UPPMAX/Rackham - the whole process is documented [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/5_Annotation/maker2_commands.md) and explained in the [Methods](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#genome-annotation) section).  
+Annotation was done following the **Maker2** pipeline (described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/) with some modifications that solve some issues I had and that make the pipeline work with UPPMAX/Rackham - the whole process is documented [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.md) and explained in the [Methods](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#genome-annotation) section).  
 Looking at the final \* *.gff* file the main features identified are: genes, mRNA, exons, CDS, three prime UTR and five prime UTR.
 
 
@@ -165,6 +165,14 @@ In *de novo* assemblies, repeats longer than the read length create gaps. Since 
 Both SPAdes and SOAPdenovo are de Bruijn graph assemblers. The assemblers produce graphs in order to reconstruct the genome.  The repeats will create branches in these graphs and the assemblers will have to "guess" which one is correct (Treangen and Salzberg, 2012).  Since the assembler can't distinguish repeats, these can be easily misasembled.  Tandem repeats are also a common problem in assemblies.
 
 # Differential Expression Analysis
+
+Why look at RNA expression?  
+It's interesting to look at RNA expression since contrary to DNA, RNA is not equally represented in a cell at all times. RNA reflects the gene expression. Not all genes are expressed at all times and with the same degree of expression. Their expression can also depend on which tissue we are looking at.
+
+I'm trying to look at the gene expression differences between forelimb and hindlimb in order to identify genes that might be involved in the bat wing development.  
+
+
+
 
 **TopHat** was used to align the RNA-seq reads to the genome assembly.  
 This alignment gave the following results:
@@ -207,7 +215,7 @@ We can then plot the log2 fold changes (on the y-axis) versus the mean of normal
 
 | ![LFC plot](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/Plots_to_use/Log2foldchange_shrinked.png) |
 |:--:|
-| Figure 8. *Scatter plot of the log2 fold changes (y-axis) versus the mean of normalized counts (x-axis) for the condition hindlimb-forelimb. Red points have adjusted p-value less than 0.1.* |
+| Figure 8. *Scatter plot of the log2 fold changes (y-axis) versus the mean of normalized counts (x-axis). Red points have adjusted p-value less than 0.1.* |
 
 Comparing Figure 8 with the [scatterplot](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/Plots_to_use/Log2foldchange.png) where shrinking was not applied, it's possible to notice that a lot of noise has disappeared.  
 There are 25 genes with adjusted p-value less that 0.1. Of these, 8 genes have adjusted p-value under 0.01.
@@ -216,7 +224,9 @@ The scatter plot in Figure 8 shows that the majority of the genes has an average
 
 The log2 fold change tells us how much the gene's expression seems to have changed due to each condition.
 For a particulara gene, a log2 fold change of -5 for the condition hindlimb vs forelimb means that that gene's expression is increased by a multiplicative factor of 2^(-5) ~ 0.031 compared with forelimb. A log2 fold change of -10 means that hindlimb induces a multiplicative change in observed gene expression level of 2^(-10) ~ 0.00099 compared with forelimb. The genes with log2 fold change closer to -10 are TBX5, TBX5.3 and LOC107529627.
-The standard error estimate for the log2 fold change estimate can be found in  the [log2 fold change (forelimb vs hindlimb) results file](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/reslfcHL_FL.csv).
+The standard error estimate for the log2 fold change estimate can be found in  the
+
+This estimate has an uncertainty associated with it, which is available in the column lfcSE in the [this](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/reslfcHL_FL.csv) file.
 
 | ![PCA](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/results/10_deseq2/Plots_to_use/PCA.png) |
 |:--:|
@@ -249,7 +259,7 @@ I hoped to find higly expressed genes related to apoptosis in hindlimbs (to give
 
 The results obtained during my analysis don't show information regarding apoptosis, but this would be something I would like to look into if I had more time.  *Msx1* and *Msx2*, for example, have been shown to be involved in apoptotic activity during interdigit tissue regression (Lallemand et al., 2009). These genes were not among the ones I found during genome annotation.
 
-Overall, there are several factors acting during bat wing development. Bat wings didn't develop because of one gene, but due to the action of several genes and several different processes.
+Overall, there are several factors acting suring bat wing development. Bat wings didn't develop because of one gene, but due to the action of several genes and several different processes.
 
 
 ----
