@@ -15,4 +15,4 @@ In this study I'll look at the differential expression in forelimbs and hindlimb
 
 
 ----
-Some of the questions present in the Lab manual will be answered in the Methods and in the Results and Discussion sections and the ones that don't fit in those will be in the [Questions & answers](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Questions-&-answers) section.
+Some of the questions present in the Lab manual will be answered in the Methods and in the Results and Discussion sections.
