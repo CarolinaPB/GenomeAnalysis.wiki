@@ -26,5 +26,5 @@
   * [Differential Expression Analysis](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#differential-expression-analysis)
 * [Scripts](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Scrips)
 * [Project plan](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Project-Plan)
-* [[Daily log](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Daily-log)
+* [Daily log](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Daily-log)
 * [[References]]
