@@ -125,3 +125,16 @@ Annotation with EggNOG.
 ### 27/05/2019
 Working on wiki.  
 Preparing presentation.
+
+### 28/05/2019
+Preparing the presentation
+
+### 29/05/2019
+Presentation.  
+Small wiki details
+
+### 30/05/2019
+Finalising wiki
+
+### 31/05/2019
+Finalising wiki
