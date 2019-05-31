@@ -1,7 +1,7 @@
-* [[Home]]
-* [[Introduction]]
-* [[Data]]
-* [[Methods]]
+* [Home](https://github.com/CarolinaPB/GenomeAnalysis/wiki)
+* [Introduction](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Introduction)
+* [Data](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Data)
+* [Methods](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods)
   * [Quality Assessment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#quality-assessment)
   * [Trimming](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#trimming)
   * [DNA Assembly](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#dna-assembly)
@@ -17,8 +17,6 @@
     * [Genome Alignment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#genome-alignment)
     * [Reads Count](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#reads-count)
     * [Differential Expression Analysis](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#differential-expression-analysis-1)
-
-
 * [[Results and Discussion]]
   * [*De novo* Genome Assembly](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#de-novo-genome-assembly)
   * [Initial Quality Assessment](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#initial-quality-assessment)
@@ -26,8 +24,7 @@
   * [Assembly Evaluation](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#assembly-evaluation)
   * [Annotation](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#annotation)
   * [Differential Expression Analysis](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#differential-expression-analysis)
-
-* [[Scripts]]
-* [[Project plan]]
-* [[Daily log]]
+* [Scripts](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Scrips)
+* [Project plan](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Project-Plan)
+* [[Daily log](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Daily-log)
 * [[References]]
