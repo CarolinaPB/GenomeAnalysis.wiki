@@ -24,7 +24,7 @@
   * [Assembly Evaluation](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#assembly-evaluation)
   * [Annotation](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#annotation)
   * [Differential Expression Analysis](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Results-and-Discussion#differential-expression-analysis)
-* [Scripts](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Scrips)
+* [Scripts](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Scripts)
 * [Project plan](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Project-Plan)
 * [Daily log](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Daily-log)
 * [[References]]
