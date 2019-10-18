@@ -153,7 +153,7 @@ Looking at the results from QUAST and MUMmer, it seems like SPAdes produced a be
 Because of time constraints, the annotation was done on the reference genome.
 
 
-Annotation was done following the **Maker2** pipeline (described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/) with some modifications that solve some issues I had and that make the pipeline work with UPPMAX/Rackham - the whole process is documented [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/maker2_commands.md) and explained in the [Methods](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#genome-annotation) section).  
+Annotation was done following the **Maker2** pipeline (described [here](https://reslp.github.io/blog/My-MAKER-Pipeline/) with some modifications that solve some issues I had and that make the pipeline work with UPPMAX/Rackham - the whole process is documented [here](https://github.com/CarolinaPB/GenomeAnalysis/blob/master/code/5_Annotation/maker2_commands.md) and explained in the [Methods](https://github.com/CarolinaPB/GenomeAnalysis/wiki/Methods#genome-annotation) section).  
 Looking at the final \* *.gff* file the main features identified are: genes, mRNA, exons, CDS, three prime UTR and five prime UTR.
 
 
